@@ -1,0 +1,356 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>Warnings (The GNU troff Manual)</title>
+
+<meta name="description" content="Warnings (The GNU troff Manual)">
+<meta name="keywords" content="Warnings (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="Debugging.html" rel="up" title="Debugging">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="subsection" id="Warnings">
+<div class="header">
+<p>
+Up: <a href="Debugging.html" accesskey="u" rel="up">Debugging</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Warnings-1"></span><h4 class="subsection">5.38.1 Warnings</h4>
+<span id="index-warnings-1"></span>
+
+<p>GNU
+<code>troff</code> divides its warning diagnostics into named,
+numbered categories.
+The
+<samp>-w</samp>
+and
+<samp>-W</samp>
+options use the associated names.
+A power of two encodes each category;
+the
+<code>warn</code>
+request and the
+<code>.warn</code>
+register respectively set and report the sum of enabled category codes.
+Warnings of each category are produced under the following
+circumstances.
+</p>
+<span id="index-categories_002c-warning"></span>
+<span id="index-warning-categories"></span>
+<dl compact="compact">
+<dt><span>&lsquo;<samp>char</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>1</samp>&rsquo;</span></dt>
+<dd><p>No user-defined character of the requested name or index exists
+and no mounted font defines a glyph for it,
+input could not be encoded for device-independent output,
+or a character without a hyphenation code appeared
+in a hyphenation exception word.
+This category is enabled by default.
+</p>
+
+</dd>
+<dt id='index-filling_002c-and-break-warnings'><span>&lsquo;<samp>break</samp>&rsquo;<a href='#index-filling_002c-and-break-warnings' class='copiable-anchor'> &para;</a></span></dt>
+<dt><span>&lsquo;<samp>4</samp>&rsquo;</span></dt>
+<dd><span id="index-mode_002c-fill_002c-and-break-warnings"></span>
+<span id="index-adjustment_002c-and-break-warnings"></span>
+<p>A filled output line could not be
+broken such that its length was less than or equal to,
+or
+adjusted such that its length was exactly equal to,
+the output line length
+&lsquo;<samp>\n[.l]</samp>&rsquo;.
+GNU
+<code>troff</code> reports the amount of overset or underset in the scaling unit configured
+by the
+<code>warnscale</code>
+request in
+<code>troff</code>
+mode,
+and in ens (&lsquo;<samp>n</samp>&rsquo;;
+character cells)
+in
+<code>nroff</code>
+mode.
+Recall <a href="troff-and-nroff-Modes.html"><code>troff</code> and <code>nroff</code> Modes</a>.
+This category is enabled by default.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>delim</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>8</samp>&rsquo;</span></dt>
+<dd><p>The selected delimiter character was ambiguous
+because it is also meaningful when beginning a numeric expression,
+or
+the closing delimiter in an escape sequence was missing or mismatched.
+This category is enabled by default.
+</p>
+<p>A future
+<code>groff</code>
+release may reject ambiguous delimiters.
+In compatibility mode,
+ambiguous delimiters are accepted without warning.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>style</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>16</samp>&rsquo;</span></dt>
+<dd><p>Input was non-idiomatic or likely to produce an unexpected result
+(or none at all),
+but is not invalid:
+a brace escape sequence was employed uselessly;
+the end of a sentence was detected prior to the end of a text line;
+or
+an attempt was made to combine temporary indentation
+with centering or right-alignment.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>scale</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>32</samp>&rsquo;</span></dt>
+<dd><p>A scaling unit inappropriate to its context was used in a numeric
+expression.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>range</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>64</samp>&rsquo;</span></dt>
+<dd><p>A numeric expression was out of range for its context.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>syntax</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>128</samp>&rsquo;</span></dt>
+<dd><p>A self-contradictory hyphenation mode or character flags were specified;
+an empty or incomplete numeric expression was encountered;
+an operand to a numeric operator was missing;
+an attempt was made to format characters or spaces on an input line
+after an output line continuation escape sequence;
+an empty interpolation was supplied as the file name argument to the
+<code>lf</code>
+request;
+a recognized but inapposite escape sequence
+or unprintable character
+was employed in a device extension command;
+an attempt was made to define a recursive,
+empty,
+or nonsensical character class;
+or a
+<code>groff</code>
+extension escape sequence
+or conditional expression operator
+was used while in compatibility mode.
+This category is enabled by default.
+</p>
+</dd>
+<dt id='index-di-request_002c-and-warnings'><span>&lsquo;<samp>di</samp>&rsquo;<a href='#index-di-request_002c-and-warnings' class='copiable-anchor'> &para;</a></span></dt>
+<dt><span>&lsquo;<samp>256</samp>&rsquo;</span></dt>
+<dd><span id="index-da-request_002c-and-warnings"></span>
+<span id="index-box-request_002c-and-warnings"></span>
+<span id="index-boxa-request_002c-and-warnings"></span>
+<p>A <code>di</code>, <code>da</code>, <code>box</code>, or <code>boxa</code> request was invoked
+without an argument when there was no current diversion.
+</p>
+</dd>
+<dt id='index-de_002c-de1_002c-dei-requests_002c-and-warnings'><span>&lsquo;<samp>mac</samp>&rsquo;<a href='#index-de_002c-de1_002c-dei-requests_002c-and-warnings' class='copiable-anchor'> &para;</a></span></dt>
+<dt><span>&lsquo;<samp>512</samp>&rsquo;</span></dt>
+<dd><span id="index-am_002c-am1_002c-ami-requests_002c-and-warnings"></span>
+<span id="index-ds_002c-ds1-requests_002c-and-warnings"></span>
+<span id="index-as_002c-as1-requests_002c-and-warnings"></span>
+<span id="index-di-request_002c-and-warnings-1"></span>
+<span id="index-da-request_002c-and-warnings-1"></span>
+<span id="index-box_002c-boxa-requests_002c-and-warnings"></span>
+<span id="index-_005c_002a_002c-and-warnings"></span>
+<p>An undefined string,
+macro,
+or diversion was used.
+When such an object is dereferenced,
+an empty one of that name is automatically created.
+So,
+unless it is later deleted,
+GNU
+<code>troff</code> issues at most one warning for each.
+</p>
+<p>GNU
+<code>troff</code> also uses this category to warn of an attempt to move an unplanted trap
+macro;
+recall <a href="Page-Location-Traps.html">Page Location Traps</a>.
+In such cases,
+the unplanted macro is
+<em>not</em>
+dereferenced,
+so it is not created if it does not exist.
+</p>
+</dd>
+<dt id='index-nr-request_002c-and-warnings'><span>&lsquo;<samp>reg</samp>&rsquo;<a href='#index-nr-request_002c-and-warnings' class='copiable-anchor'> &para;</a></span></dt>
+<dt><span>&lsquo;<samp>1024</samp>&rsquo;</span></dt>
+<dd><span id="index-_005cR_002c-and-warnings"></span>
+<span id="index-_005cn_002c-and-warnings"></span>
+<p>An undefined register was used.
+When an undefined register is dereferenced,
+the formatter automatically defines it with a value of&nbsp;0.
+So,
+unless it is later deleted,
+GNU
+<code>troff</code> issues at most one warning for each.
+</p>
+</dd>
+<dt id='index-_005ct_002c-and-warnings'><span>&lsquo;<samp>tab</samp>&rsquo;<a href='#index-_005ct_002c-and-warnings' class='copiable-anchor'> &para;</a></span></dt>
+<dt><span>&lsquo;<samp>2048</samp>&rsquo;</span></dt>
+<dd><p>A tab character appeared
+in a parameterized escape sequence,
+in an unquoted macro argument,
+or where a request expected a numeric expression argument.
+</p>
+
+</dd>
+<dt><span>&lsquo;<samp>missing</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>8192</samp>&rsquo;</span></dt>
+<dd><p>A request was invoked with a mandatory argument absent.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>input</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>16384</samp>&rsquo;</span></dt>
+<dd><p>An invalid character occurred on the input stream,
+or was present in the contents of a file processed
+as transparent throughput.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>escape</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>32768</samp>&rsquo;</span></dt>
+<dd><p>An unsupported escape sequence was encountered.
+This category is enabled by default.
+</p>
+</dd>
+<dt id='index-compatibility-mode'><span>&lsquo;<samp>space</samp>&rsquo;<a href='#index-compatibility-mode' class='copiable-anchor'> &para;</a></span></dt>
+<dt><span>&lsquo;<samp>65536</samp>&rsquo;</span></dt>
+<dd><p>A space was missing between a request or macro and its argument.  This
+warning is produced when an undefined name longer than two characters is
+encountered and the first two characters of the name constitute a
+defined name.  No request is invoked, no macro called, and an empty
+macro is not defined.  This category is enabled by default.  It never
+occurs in compatibility mode.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>font</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>131072</samp>&rsquo;</span></dt>
+<dd><p>An attempt was made to select a font that does not exist.
+This category is enabled by default.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>ig</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>262144</samp>&rsquo;</span></dt>
+<dd><p>An invalid escape sequence occurred in input ignored using the <code>ig</code>
+request.  This warning category diagnoses a condition that is an error
+when it occurs in non-ignored input.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>color</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>524288</samp>&rsquo;</span></dt>
+<dd><p>An attempt was made to select a nonexistent color name,
+to define a color using an unrecognized color space,
+or to redefine a default color;
+or an invalid channel value in a color definition was encountered.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>file</samp>&rsquo;</span></dt>
+<dt><span>&lsquo;<samp>1048576</samp>&rsquo;</span></dt>
+<dd><p>An attempt was made to read a file that does not exist,
+or a stream remained open at formatter exit.
+This category is enabled by default.
+</p></dd>
+</dl>
+
+<p>Two warning names group other warning categories for convenience.
+</p>
+<dl compact="compact">
+<dt><span>&lsquo;<samp>all</samp>&rsquo;</span></dt>
+<dd><p>All warning categories except
+&lsquo;<samp>di</samp>&rsquo;,
+&lsquo;<samp>mac</samp>&rsquo;,
+&lsquo;<samp>reg</samp>&rsquo;,
+and
+&lsquo;<samp>style</samp>&rsquo;.
+This shorthand is intended to produce all warnings that are useful with
+macro packages written for <acronym>AT&amp;T</acronym> <code>troff</code> and its
+descendants, which have less fastidious diagnostics than GNU
+<code>troff</code>.
+</p>
+</dd>
+<dt><span>&lsquo;<samp>w</samp>&rsquo;</span></dt>
+<dd><p>All warning categories.  Authors of documents and macro packages
+targeting <code>groff</code> are encouraged to use this setting.
+</p></dd>
+</dl>
+
+
+</div>
+<hr>
+<div class="header">
+<p>
+Up: <a href="Debugging.html">Debugging</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

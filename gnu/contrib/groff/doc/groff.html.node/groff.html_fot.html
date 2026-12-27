@@ -1,0 +1,1413 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>Footnotes (The GNU troff Manual)</title>
+
+<meta name="description" content="Footnotes (The GNU troff Manual)">
+<meta name="keywords" content="Footnotes (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="Footnotes_element" id="SEC_Foot">
+<div class="header">
+<p>
+ &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<h4 class="footnotes-heading">Footnotes</h4>
+
+<h5><a id="FOOT1" href="index.html#DOCF1">(1)</a></h5>
+<p>We treat this manual
+as a &ldquo;program&rdquo; because its source format,
+Texinfo,
+permits embedding of arbitrary
+TeX
+code,
+and
+TeX,
+like
+<code>troff</code>,
+is a
+Turing-complete language.</p>
+<h5><a id="FOOT2" href="Preprocessor-Intro.html#DOCF2">(2)</a></h5>
+<p><a href="https://www.lunabase.org/~faber/Vault/software/grap/">https://www.lunabase.org/~faber/Vault/software/grap/</a></p>
+<h5><a id="FOOT3" href="Conventions-Used-in-This-Manual.html#DOCF3">(3)</a></h5>
+<p>Besides <code>groff</code>,
+<code>neatroff</code>
+is an exception.</p>
+<h5><a id="FOOT4" href="Conventions-Used-in-This-Manual.html#DOCF4">(4)</a></h5>
+<p>Unix and related operating systems distinguish
+standard output and standard error streams <em>because</em> of
+<code>troff</code>:
+<a href="https://www.tuhs.org/pipermail/tuhs/2013-December/006113.html">https://www.tuhs.org/pipermail/tuhs/2013-December/006113.html</a>.</p>
+<h5><a id="FOOT5" href="Conventions-Used-in-This-Manual.html#DOCF5">(5)</a></h5>
+<p>See <a href="Line-Layout.html">Line Layout</a>.</p>
+<h5><a id="FOOT6" href="Conventions-Used-in-This-Manual.html#DOCF6">(6)</a></h5>
+<p><code>roff</code> is the language of historical Unix
+manuals, and of man pages to this day.</p>
+<h5><a id="FOOT7" href="Conventions-Used-in-This-Manual.html#DOCF7">(7)</a></h5>
+<p><acronym>POSIX</acronym> has not standardized a mechanism
+for the
+<code>man</code>
+command to distinguish pages by numeric category.
+If
+&lsquo;<samp>man 'groff(7)'</samp>&rsquo;
+produces an error,
+attempt
+&lsquo;<samp>man 7 groff</samp>&rsquo;
+or
+&lsquo;<samp>man -s 7 groff</samp>&rsquo;.</p>
+<h5><a id="FOOT8" href="Groff-Options.html#DOCF8">(8)</a></h5>
+<p>See <a href="Macro-Packages.html">Macro Packages</a>.</p>
+<h5><a id="FOOT9" href="Groff-Options.html#DOCF9">(9)</a></h5>
+<p>GNU
+<code>troff</code> does not,
+however,
+accept newlines
+(line feeds)
+in file names supplied as arguments to requests.</p>
+<h5><a id="FOOT10" href="Macro-Directories.html#DOCF10">(10)</a></h5>
+<p>The
+<code>mso</code> request loads a macro file of any name.
+See <a href="Host-System-Service-Access.html">Host System Service Access</a>.</p>
+<h5><a id="FOOT11" href="Font-Directories.html#DOCF11">(11)</a></h5>
+<p>See <a href="Device-and-Font-Description-Files.html">Device and Font Description Files</a>.</p>
+<h5><a id="FOOT12" href="Basics.html#DOCF12">(12)</a></h5>
+<p>The remainder of this chapter is based on
+&ldquo;Writing Papers with NROFF using -me&rdquo; by Eric&nbsp;P. Allman,
+which is distributed with <code>groff</code> as <samp>meintro.me</samp>.</p>
+<h5><a id="FOOT13" href="ms-Introduction.html#DOCF13">(13)</a></h5>
+<p>While manual <em>pages</em> are older, early ones used
+macros supplanted by the <samp>man</samp> package of Seventh Edition Unix
+(1979).  <samp>ms</samp> shipped with Sixth Edition (1975) and was documented
+by Mike Lesk in a Bell Labs internal memorandum.</p>
+<h5><a id="FOOT14" href="ms-Document-Control-Settings.html#DOCF14">(14)</a></h5>
+<p>Strictly,
+<code>groff</code> <samp>ms</samp>
+requires the equivalent vertical distance that would be required
+by
+<code>\n[PORPHANS]</code>
+lines of text set at the type size and vertical spacing
+configured at the time the document calls the paragraphing macro,
+plus one vertical motion quantum.</p>
+<h5><a id="FOOT15" href="ms-Document-Control-Settings.html#DOCF15">(15)</a></h5>
+<p>Strictly,
+<code>groff</code> <samp>ms</samp>
+requires the equivalent vertical distance that would be required
+by the heading itself
+plus the inter-paragraph distance
+<code>\n[PD]</code>
+and
+<code>\n[HORPHANS</code>
+lines of text set at the type size and vertical spacing
+configured at the time the document calls the heading macro,
+plus one vertical motion quantum.</p>
+<h5><a id="FOOT16" href="ms-Document-Control-Settings.html#DOCF16">(16)</a></h5>
+<p>defined in <a href="ms-Footnotes.html">Footnotes</a></p>
+<h5><a id="FOOT17" href="ms-Document-Description-Macros.html#DOCF17">(17)</a></h5>
+<p>Distinguish a
+document title from &ldquo;titles&rdquo;,
+which are what
+<code>roff</code>
+systems call headers and footers collectively.</p>
+<h5><a id="FOOT18" href="Typeface-and-decoration.html#DOCF18">(18)</a></h5>
+<p>This idiosyncrasy arose through
+feature accretion; for example, the <code>B</code> macro in Sixth Edition
+Unix <samp>ms</samp> (1975) accepted only one argument, the text to be set in
+boldface.  By Version&nbsp;7 (1979) it recognized a second argument; in
+1990, <code>groff</code> <samp>ms</samp> added a &ldquo;pre&rdquo; argument, placing it third
+to avoid breaking support for older documents.</p>
+<h5><a id="FOOT19" href="ms-Footnotes.html#DOCF19">(19)</a></h5>
+<p>Unix Version&nbsp;7 <samp>ms</samp>, its descendants, and GNU
+<samp>ms</samp> prior to <code>groff</code> version 1.23.0</p>
+<h5><a id="FOOT20" href="ms-Footnotes.html#DOCF20">(20)</a></h5>
+<p>You could reset it
+after each call to <code>1C</code>, <code>2C</code>, or <code>MC</code>.</p>
+<h5><a id="FOOT21" href="Differences-from-AT_0026T-ms.html#DOCF21">(21)</a></h5>
+<p>Register values are converted to and stored as
+basic units.  See <a href="Measurements.html">Measurements</a>.</p>
+<h5><a id="FOOT22" href="Differences-from-AT_0026T-ms.html#DOCF22">(22)</a></h5>
+<p>If you redefine the <samp>ms</samp> <code>PT</code> macro
+and desire special treatment of certain page numbers (like &lsquo;<samp>1</samp>&rsquo;),
+you may need to handle a non-Arabic page number format, as <code>groff</code>
+<samp>ms</samp>&rsquo;s <code>PT</code> does; see the macro package source.
+In
+<code>groff</code> <samp>ms</samp>,
+the <code>PN</code> and <code>%</code> registers are aliases.</p>
+<h5><a id="FOOT23" href="Missing-Unix-Version-7-ms-Macros.html#DOCF23">(23)</a></h5>
+<p>Removal beforehand is necessary
+because
+<code>groff</code> <samp>ms</samp>
+aliases these macros with a diagnostic one;
+you want to reorient the aliased name
+before (re-)populating the macro.</p>
+<h5><a id="FOOT24" href="Filling.html#DOCF24">(24)</a></h5>
+<p>See <a href="Device-and-Font-Description-Files.html">Device and Font Description Files</a>.</p>
+<h5><a id="FOOT25" href="Filling.html#DOCF25">(25)</a></h5>
+<p><i>Tabs</i>
+and <i>leaders</i> also separate words.
+<i>Escape sequences</i> can function as word characters,
+word separators,
+or neither&mdash;the last simply have no effect on
+GNU
+<code>troff</code>&rsquo;s idea of whether an input character is within a word.
+We&rsquo;ll discuss all of these in due course.</p>
+<h5><a id="FOOT26" href="Sentences.html#DOCF26">(26)</a></h5>
+<p>A
+well-researched jeremiad appreciated by <code>groff</code> contributors on
+both sides of the sentence-spacing debate can be found at
+<a href="https://web.archive.org/web/20171217060354/http://www.heracliteanriver.com/?p=324">https://web.archive.org/web/20171217060354/http://www.heracliteanriver.com/?p=324</a>.</p>
+<h5><a id="FOOT27" href="Sentences.html#DOCF27">(27)</a></h5>
+<p>TeX
+treats
+&lsquo;<samp>:</samp>&rsquo;
+as ending a sentence for spacing purposes.
+<code>roff</code>
+formatters do not.</p>
+<h5><a id="FOOT28" href="Sentences.html#DOCF28">(28)</a></h5>
+<p>This
+statement oversimplifies;
+there are escape sequences
+whose purpose is precisely to produce glyphs on the output device,
+and input characters that
+<em>aren&rsquo;t</em>
+part of escape sequences
+can undergo a great deal of processing before getting to the output.</p>
+<h5><a id="FOOT29" href="Sentences.html#DOCF29">(29)</a></h5>
+<p>The mnemonics for the special
+characters shown here are &ldquo;dagger&rdquo;, &ldquo;double dagger&rdquo;, &ldquo;right
+(double) quote&rdquo;, and &ldquo;closing (single) quote&rdquo;.
+See
+<cite>groff_char<span class="roman">(7)</span></cite>.</p>
+<h5><a id="FOOT30" href="Breaking.html#DOCF30">(30)</a></h5>
+<p>See <a href="Requests-and-Macros.html#text-lines">text lines</a>.
+AT&amp;T
+<code>troff</code> also cancels end-of-sentence detection.</p>
+<h5><a id="FOOT31" href="Tabs-and-Leaders.html#DOCF31">(31)</a></h5>
+<p>&ldquo;Tab&rdquo;
+abbreviates &ldquo;tabulation&rdquo;, suggesting a table arrangement mechanism.</p>
+<h5><a id="FOOT32" href="Requests-and-Macros.html#DOCF32">(32)</a></h5>
+<p>The backspace character
+is also meaningful.
+See <a href="Page-Motions.html">Page Motions</a>.</p>
+<h5><a id="FOOT33" href="Requests-and-Macros.html#DOCF33">(33)</a></h5>
+<p>The <code>\<span class="key">RET</span></code> escape sequence
+can alter how an input line is classified;
+see <a href="Line-Continuation.html">Line Continuation</a>.</p>
+<h5><a id="FOOT34" href="Requests-and-Macros.html#DOCF34">(34)</a></h5>
+<p>Argument handling in macros
+is more flexible but also more complex.
+See <a href="Calling-Macros.html">Calling Macros</a>.</p>
+<h5><a id="FOOT35" href="Requests-and-Macros.html#DOCF35">(35)</a></h5>
+<p>Some escape sequences undergo
+interpolation as well.</p>
+<h5><a id="FOOT36" href="Requests-and-Macros.html#DOCF36">(36)</a></h5>
+<p>GNU
+<code>troff</code>
+offers additional ones.
+See <a href="Writing-Macros.html">Writing Macros</a>.</p>
+<h5><a id="FOOT37" href="Macro-Packages.html#DOCF37">(37)</a></h5>
+<p>Macro files and packages
+frequently define registers and strings as well.</p>
+<h5><a id="FOOT38" href="Input-Format.html#DOCF38">(38)</a></h5>
+<p>The
+<em>semantics</em>
+of certain punctuation code points have gotten stricter
+with the successive standards,
+a cause of some frustration among man page writers;
+see <cite>groff_char<span class="roman">(7)</span></cite>.</p>
+<h5><a id="FOOT39" href="Input-Format.html#DOCF39">(39)</a></h5>
+<p>It also
+emits a warning in category
+&lsquo;<samp>input</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT40" href="Input-Format.html#DOCF40">(40)</a></h5>
+<p>Historically,
+control characters like
+<acronym>ASCII</acronym>
+<code>STX</code>,
+<code>ETX</code>,
+and
+<code>BEL</code>
+(<tt class="key">Control+B</tt>,
+<tt class="key">Control+C</tt>,
+and
+<tt class="key">Control+G</tt>,
+respectively)
+have been observed in
+<code>roff</code>
+documents,
+particularly in macro packages employing them as delimiters
+with an output comparison expression
+to try to avoid collisions
+with the content of arbitrary user-supplied parameters
+(see <a href="Operators-in-Conditionals.html">Operators in Conditionals</a>).
+We discourage this expedient;
+in
+GNU
+<code>troff</code> it is unnecessary
+(outside of compatibility mode)
+because the program parses delimited arguments
+at a different input level than their surrounding context.
+See <a href="Implementation-Differences.html">Implementation Differences</a>.</p>
+<h5><a id="FOOT41" href="Input-Encodings.html#DOCF41">(41)</a></h5>
+<p>KOI8-R code points in the range
+<code>0x80</code>&ndash;<code>0x9F</code> are not valid input to GNU <code>troff</code>;
+recall <a href="Input-Format.html">Input Format</a>.
+This restriction should be no impediment to practical documents,
+as these KOI8-R code points do not encode letters,
+but box-drawing symbols and characters
+that are better obtained via special character escape sequences;
+see <cite>groff_char<span class="roman">(7)</span></cite>.</p>
+<h5><a id="FOOT42" href="Input-Encodings.html#DOCF42">(42)</a></h5>
+<p>See <a href="Font-Mounting-Positions.html">Font Mounting Positions</a>.</p>
+<h5><a id="FOOT43" href="Input-Encodings.html#DOCF43">(43)</a></h5>
+<p>The DVI output device defaults to using the Computer Modern
+(CM) fonts; <samp>ec.tmac</samp> loads the EC fonts instead, which provide
+Euro &lsquo;<samp>\[Eu]</samp>&rsquo; and per mille &lsquo;<samp>\[%0]</samp>&rsquo; glyphs.</p>
+<h5><a id="FOOT44" href="Input-Conventions.html#DOCF44">(44)</a></h5>
+<p>Emacs: <code>fill-column: 72</code>; Vim: <code>textwidth=72</code></p>
+<h5><a id="FOOT45" href="Page-Geometry.html#DOCF45">(45)</a></h5>
+<p>See <a href="Line-Layout.html">Line Layout</a>.</p>
+<h5><a id="FOOT46" href="Page-Geometry.html#DOCF46">(46)</a></h5>
+<p>See <a href="Page-Layout.html">Page Layout</a>.</p>
+<h5><a id="FOOT47" href="Page-Geometry.html#DOCF47">(47)</a></h5>
+<p>See <a href="DESC-File-Format.html"><samp>DESC</samp> File Format</a>.</p>
+<h5><a id="FOOT48" href="Page-Geometry.html#DOCF48">(48)</a></h5>
+<p><code>groff</code> does not yet support right-to-left
+scripts.</p>
+<h5><a id="FOOT49" href="Page-Geometry.html#DOCF49">(49)</a></h5>
+<p><code>groff</code>&rsquo;s
+terminal output devices have page offsets of zero.</p>
+<h5><a id="FOOT50" href="Page-Geometry.html#DOCF50">(50)</a></h5>
+<p>See
+<a href="Line-Layout.html">Line Layout</a>
+and
+<a href="Manipulating-Type-Size-and-Vertical-Spacing.html">Manipulating Type Size and Vertical Spacing</a>.</p>
+<h5><a id="FOOT51" href="Page-Geometry.html#DOCF51">(51)</a></h5>
+<p>See <a href="Traps.html">Traps</a>.</p>
+<h5><a id="FOOT52" href="Default-Units.html#DOCF52">(52)</a></h5>
+<p>See <a href="Registers.html">Registers</a>.</p>
+<h5><a id="FOOT53" href="Default-Units.html#DOCF53">(53)</a></h5>
+<p>See <a href="Numeric-Expressions.html">Numeric Expressions</a>.</p>
+<h5><a id="FOOT54" href="Numeric-Expressions.html#DOCF54">(54)</a></h5>
+<p>Provision is made for interpreting and
+reporting decimal fractions in certain cases.</p>
+<h5><a id="FOOT55" href="Numeric-Expressions.html#DOCF55">(55)</a></h5>
+<p>If that&rsquo;s not enough, see the
+<cite>groff_tmac<span class="roman">(5)</span></cite> man page for the <samp>62bit.tmac</samp> macro
+package.</p>
+<h5><a id="FOOT56" href="Numeric-Expressions.html#DOCF56">(56)</a></h5>
+<p>If overflow would
+occur,
+GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>range</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT57" href="Numeric-Expressions.html#DOCF57">(57)</a></h5>
+<p>See <a href="Conditionals-and-Loops.html">Conditionals and Loops</a>.</p>
+<h5><a id="FOOT58" href="Numeric-Expressions.html#DOCF58">(58)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>number</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT59" href="Numeric-Expressions.html#DOCF59">(59)</a></h5>
+<p>See <a href="Conditionals-and-Loops.html">Conditionals and Loops</a>.</p>
+<h5><a id="FOOT60" href="Numeric-Expressions.html#DOCF60">(60)</a></h5>
+<p>See <a href="Setting-Registers.html">Setting Registers</a>,
+for examples.</p>
+<h5><a id="FOOT61" href="Numeric-Expressions.html#DOCF61">(61)</a></h5>
+<p>Control structure syntax
+creates an exception to this rule, but is designed to remain useful:
+recalling our example, &lsquo;<samp>.if 1 .Underline this</samp>&rsquo; would underline only
+&ldquo;this&rdquo;, precisely.  See <a href="Conditionals-and-Loops.html">Conditionals and Loops</a>.</p>
+<h5><a id="FOOT62" href="Numeric-Expressions.html#DOCF62">(62)</a></h5>
+<p>See <a href="Diversions.html">Diversions</a>.</p>
+<h5><a id="FOOT63" href="Numeric-Expressions.html#DOCF63">(63)</a></h5>
+<p>See <a href="Page-Motions.html">Page Motions</a>.</p>
+<h5><a id="FOOT64" href="Numeric-Expressions.html#DOCF64">(64)</a></h5>
+<p>See <a href="Delimiters.html">Delimiters</a>.</p>
+<h5><a id="FOOT65" href="Numeric-Expressions.html#DOCF65">(65)</a></h5>
+<p>See <a href="Conditionals-and-Loops.html">Conditionals and Loops</a>.</p>
+<h5><a id="FOOT66" href="Numeric-Expressions.html#DOCF66">(66)</a></h5>
+<p>See <a href="Assigning-Register-Formats.html">Assigning Register Formats</a>.</p>
+<h5><a id="FOOT67" href="Numeric-Expressions.html#DOCF67">(67)</a></h5>
+<p>See <a href="Invoking-Requests.html">Invoking Requests</a>
+and <a href="Conditionals-and-Loops.html">Conditionals and Loops</a>.</p>
+<h5><a id="FOOT68" href="Numeric-Expressions.html#DOCF68">(68)</a></h5>
+<p>See <a href="Setting-Registers.html">Setting Registers</a>.</p>
+<h5><a id="FOOT69" href="Identifiers.html#DOCF69">(69)</a></h5>
+<p>Use of escape sequences in identifiers
+is not portable.
+For example,
+DWB 3.3
+<code>troff</code> accepts
+<code>\_</code>.
+Plan&nbsp;9
+<code>troff</code> does too,
+along with
+<code>\'</code>,
+<code>\`</code>,
+and
+<code>\-</code>.
+Solaris
+<code>troff</code> rejects all of these except
+<code>\_</code>,
+but accepts
+<code>\&amp;</code>,
+<code>\{</code>,
+<code>\}</code>,
+<code>\SPC</code>,
+<code>\%</code>,
+and
+<code>\c</code>.
+Heirloom Doctools
+<code>troff</code> rejects all of these,
+including
+<code>\_</code>,
+but accepts
+<code>\!</code>,
+which the others reject.
+GNU
+<code>troff</code> rejects all of the foregoing.
+</p>
+<h5><a id="FOOT70" href="Identifiers.html#DOCF70">(70)</a></h5>
+<p>See <a href="Delimiters.html">Delimiters</a>.</p>
+<h5><a id="FOOT71" href="Identifiers.html#DOCF71">(71)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>mac</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT72" href="Identifiers.html#DOCF72">(72)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>reg</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT73" href="Control-Characters.html#DOCF73">(73)</a></h5>
+<p>See <a href="Conditionals-and-Loops.html">Conditionals and Loops</a>.</p>
+<h5><a id="FOOT74" href="Control-Characters.html#DOCF74">(74)</a></h5>
+<p>See <a href="Manipulating-Filling-and-Adjustment.html">Manipulating Filling and Adjustment</a>.</p>
+<h5><a id="FOOT75" href="Control-Characters.html#DOCF75">(75)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT76" href="Control-Characters.html#DOCF76">(76)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT77" href="Control-Characters.html#DOCF77">(77)</a></h5>
+<p>See <a href="Strings.html">Strings</a>.</p>
+<h5><a id="FOOT78" href="Invoking-Requests.html#DOCF78">(78)</a></h5>
+<p>See <a href="Strings.html">Strings</a>.</p>
+<h5><a id="FOOT79" href="Invoking-Requests.html#DOCF79">(79)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>missing</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT80" href="Invoking-Requests.html#DOCF80">(80)</a></h5>
+<p>In compatibility mode,
+a space is not necessary
+after a request or macro name of two characters&rsquo; length.</p>
+<h5><a id="FOOT81" href="Invoking-Requests.html#DOCF81">(81)</a></h5>
+<p>Plan&nbsp;9
+<code>troff</code> does.</p>
+<h5><a id="FOOT82" href="Invoking-Requests.html#DOCF82">(82)</a></h5>
+<p>See <a href="Page-Layout.html">Page Layout</a>.</p>
+<h5><a id="FOOT83" href="Invoking-Requests.html#DOCF83">(83)</a></h5>
+<p>See <a href="Strings.html">Strings</a>.</p>
+<h5><a id="FOOT84" href="Invoking-Requests.html#DOCF84">(84)</a></h5>
+<p>See <a href="Blank-Line-Traps.html">Blank Line Traps</a>.</p>
+<h5><a id="FOOT85" href="Calling-Macros.html#DOCF85">(85)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>mac</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT86" href="Calling-Macros.html#DOCF86">(86)</a></h5>
+<p>See <a href="Writing-Macros.html">Writing Macros</a>.</p>
+<h5><a id="FOOT87" href="Calling-Macros.html#DOCF87">(87)</a></h5>
+<p><code>\~</code> is fairly
+portable; see <a href="Other-Differences.html">Other Differences</a>.</p>
+<h5><a id="FOOT88" href="Calling-Macros.html#DOCF88">(88)</a></h5>
+<p>See <a href="Device-and-Font-Description-Files.html">Device and Font Description Files</a>.</p>
+<h5><a id="FOOT89" href="Calling-Macros.html#DOCF89">(89)</a></h5>
+<p>See <a href="Using-Escape-Sequences.html">Using Escape Sequences</a>.</p>
+<h5><a id="FOOT90" href="Calling-Macros.html#DOCF90">(90)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT91" href="Calling-Macros.html#DOCF91">(91)</a></h5>
+<p>Strictly, you can neglect to
+close the last quoted macro argument, relying on the end of the control
+line to do so.   We consider this lethargic practice poor style.</p>
+<h5><a id="FOOT92" href="Calling-Macros.html#DOCF92">(92)</a></h5>
+<p>See <a href="Compatibility-Mode.html">Compatibility Mode</a>.</p>
+<h5><a id="FOOT93" href="Using-Escape-Sequences.html#DOCF93">(93)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>escape</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT94" href="Using-Escape-Sequences.html#DOCF94">(94)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT95" href="Using-Escape-Sequences.html#DOCF95">(95)</a></h5>
+<p>The omission of spaces before the comment
+escape sequences is necessary; see <a href="Strings.html">Strings</a>.</p>
+<h5><a id="FOOT96" href="Using-Escape-Sequences.html#DOCF96">(96)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT97" href="Using-Escape-Sequences.html#DOCF97">(97)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT98" href="Using-Escape-Sequences.html#DOCF98">(98)</a></h5>
+<p>TeX does have such a mechanism.</p>
+<h5><a id="FOOT99" href="Delimiters.html#DOCF99">(99)</a></h5>
+<p>The
+GNU
+<cite>eqn<span class="roman">(1)</span></cite>
+and
+<cite>tbl<span class="roman">(1)</span></cite>
+preprocessors use parameterized but non-delimited special character
+escape sequences
+<code>\(</code>
+and
+<code>\[</code>
+to bracket portions of their output.</p>
+<h5><a id="FOOT100" href="Delimiters.html#DOCF100">(100)</a></h5>
+<p>See <a href="Page-Layout.html">Page Layout</a>.</p>
+<h5><a id="FOOT101" href="Delimiters.html#DOCF101">(101)</a></h5>
+<p>See <a href="Operators-in-Conditionals.html">Operators in Conditionals</a>.</p>
+<h5><a id="FOOT102" href="Delimiters.html#DOCF102">(102)</a></h5>
+<p>See <a href="Implementation-Differences.html">Implementation Differences</a>.</p>
+<h5><a id="FOOT103" href="Comments.html#DOCF103">(103)</a></h5>
+<p>This claim may be more aspirational than descriptive.</p>
+<h5><a id="FOOT104" href="Comments.html#DOCF104">(104)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT105" href="Comments.html#DOCF105">(105)</a></h5>
+<p>except in copy mode on Plan&nbsp;9
+<code>troff</code></p>
+<h5><a id="FOOT106" href="Comments.html#DOCF106">(106)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT107" href="Comments.html#DOCF107">(107)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT108" href="Comments.html#DOCF108">(108)</a></h5>
+<p>See <a href="Conditional-Blocks.html">Conditional Blocks</a>.</p>
+<h5><a id="FOOT109" href="Comments.html#DOCF109">(109)</a></h5>
+<p>Exception:
+auto-incrementing registers
+defined outside the ignored region
+<em>will</em>
+be modified if interpolated with
+<code>\n±</code>
+inside it.
+See <a href="Auto_002dincrement.html">Auto-increment</a>.</p>
+<h5><a id="FOOT110" href="Setting-Registers.html#DOCF110">(110)</a></h5>
+<p>See <a href="Auto_002dincrement.html">Auto-increment</a>.</p>
+<h5><a id="FOOT111" href="Setting-Registers.html#DOCF111">(111)</a></h5>
+<p>See <a href="GNU-troff-Internals.html">GNU <code>troff</code> Internals</a>.</p>
+<h5><a id="FOOT112" href="Setting-Registers.html#DOCF112">(112)</a></h5>
+<p>See <a href="Page-Motions.html">Page Motions</a>.</p>
+<h5><a id="FOOT113" href="Setting-Registers.html#DOCF113">(113)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>reg</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT114" href="Setting-Registers.html#DOCF114">(114)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>reg</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT115" href="Interpolating-Registers.html#DOCF115">(115)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>reg</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT116" href="Interpolating-Registers.html#DOCF116">(116)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT117" href="Auto_002dincrement.html#DOCF117">(117)</a></h5>
+<p>A negative auto-increment can be
+considered an &ldquo;auto-decrement&rdquo;.</p>
+<h5><a id="FOOT118" href="Assigning-Register-Formats.html#DOCF118">(118)</a></h5>
+<p>In compatibility mode,
+GNU
+<code>troff</code>
+uses
+&lsquo;<samp>w</samp>&rsquo;
+and
+&lsquo;<samp>z</samp>&rsquo;
+to represent 5,000 and 10,000 in Roman numerals,
+respectively,
+following the convention of
+<acronym>AT&amp;T</acronym>
+<code>troff</code>,
+and increasing the representable range of register values
+to Arabic ±39,999.
+Following Unicode&rsquo;s recommendation,
+GNU
+<code>troff</code> outputs Roman numerals
+using only alphabetic characters,
+not Roman numeral characters from Unicode&rsquo;s Number Forms block.</p>
+<h5><a id="FOOT119" href="Assigning-Register-Formats.html#DOCF119">(119)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT120" href="Built_002din-Registers.html#DOCF120">(120)</a></h5>
+<p>GNU <code>troff</code> dynamically allocates memory for as
+many registers as required.</p>
+<h5><a id="FOOT121" href="Manipulating-Filling-and-Adjustment.html#DOCF121">(121)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT122" href="Manipulating-Filling-and-Adjustment.html#DOCF122">(122)</a></h5>
+<p>See <a href="Manipulating-Hyphenation.html">Manipulating Hyphenation</a>.</p>
+<h5><a id="FOOT123" href="Manipulating-Filling-and-Adjustment.html#DOCF123">(123)</a></h5>
+<p>This test does not work with AT&amp;T
+<code>troff</code>, which generates device-independent output
+even when it does not need to.</p>
+<h5><a id="FOOT124" href="Manipulating-Filling-and-Adjustment.html#DOCF124">(124)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT125" href="Manipulating-Filling-and-Adjustment.html#DOCF125">(125)</a></h5>
+<p>See <a href="Line-Continuation.html">Line Continuation</a>.</p>
+<h5><a id="FOOT126" href="Manipulating-Filling-and-Adjustment.html#DOCF126">(126)</a></h5>
+<p>The
+<code>.R</code>
+register interpolates the largest value that
+GNU
+<code>troff</code> can work with.
+Recall
+<a href="Built_002din-Registers.html">Built-in Registers</a>.</p>
+<h5><a id="FOOT127" href="Manipulating-Filling-and-Adjustment.html#DOCF127">(127)</a></h5>
+<p>Recall
+<a href="Filling.html">Filling</a> and <a href="Sentences.html">Sentences</a> for the definitions of word and
+sentence boundaries, respectively.</p>
+<h5><a id="FOOT128" href="Manipulating-Filling-and-Adjustment.html#DOCF128">(128)</a></h5>
+<p>See <a href="Font-Description-File-Format.html">Font Description File Format</a>.  This request is incorrectly documented in the <acronym>AT&amp;T</acronym>
+<code>troff</code> manual as using units of 1/36 em.</p>
+<h5><a id="FOOT129" href="Manipulating-Hyphenation.html#DOCF129">(129)</a></h5>
+<p>Whether a perfect algorithm for this application is
+even possible is an unsolved problem in computer science:
+<a href="https://tug.org/docs/liang/liang-thesis.pdf">https://tug.org/docs/liang/liang-thesis.pdf</a>.</p>
+<h5><a id="FOOT130" href="Manipulating-Hyphenation.html#DOCF130">(130)</a></h5>
+<p>GNU
+<code>troff</code> retains those supplied by hyphenation pattern exception files;
+see below.</p>
+<h5><a id="FOOT131" href="Manipulating-Hyphenation.html#DOCF131">(131)</a></h5>
+<p><code>\%</code> itself stops marking
+hyphenation points but still produces no output glyph.</p>
+<h5><a id="FOOT132" href="Manipulating-Hyphenation.html#DOCF132">(132)</a></h5>
+<p>&ldquo;Soft&rdquo; because it appears in output
+only where a hyphenation break is performed; a &ldquo;hard&rdquo; hyphen, as in
+&ldquo;long-term&rdquo;, always appears.</p>
+<h5><a id="FOOT133" href="Manipulating-Hyphenation.html#DOCF133">(133)</a></h5>
+<p>The mode is a vector
+of Boolean values encoded as an integer.
+To a programmer,
+this fact is easily deduced
+from the exclusive use of powers of two
+for the configuration parameters;
+they are computationally easy to &ldquo;mask off&rdquo;
+and compare to zero.
+To almost everyone else,
+the arrangement seems recondite and unfriendly.</p>
+<h5><a id="FOOT134" href="Manipulating-Hyphenation.html#DOCF134">(134)</a></h5>
+<p>The formatter prevents hyphenation
+if the next page location trap
+is closer to the vertical drawing position
+than the next text baseline would be.
+See <a href="Page-Location-Traps.html">Page Location Traps</a>.
+A macro package might also employ value &lsquo;<samp>2</samp>&rsquo;
+to prevent hyphenation before a display;
+recall <a href="Displays-and-Keeps.html">Displays and Keeps</a>.</p>
+<h5><a id="FOOT135" href="Manipulating-Hyphenation.html#DOCF135">(135)</a></h5>
+<p>See
+subsection &ldquo;Localization packages&rdquo; of
+<cite>groff_tmac<span class="roman">(5)</span></cite>.</p>
+<h5><a id="FOOT136" href="Manipulating-Hyphenation.html#DOCF136">(136)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT137" href="Manipulating-Hyphenation.html#DOCF137">(137)</a></h5>
+<p>For more detail on localization,
+see <cite>groff_tmac<span class="roman">(5)</span></cite>.</p>
+<h5><a id="FOOT138" href="Manipulating-Hyphenation.html#DOCF138">(138)</a></h5>
+<p>See the discussion of the
+<code>ds</code>
+request in <a href="Strings.html">Strings</a>.</p>
+<h5><a id="FOOT139" href="Manipulating-Hyphenation.html#DOCF139">(139)</a></h5>
+<p>GNU
+<code>troff</code> also emits a warning in category
+&lsquo;<samp>range</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT140" href="Manipulating-Hyphenation.html#DOCF140">(140)</a></h5>
+<p>GNU
+<code>troff</code> also emits a warning in category
+&lsquo;<samp>range</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT141" href="Manipulating-Spacing.html#DOCF141">(141)</a></h5>
+<p>See <a href="Page-Location-Traps.html">Page Location Traps</a>.</p>
+<h5><a id="FOOT142" href="Manipulating-Spacing.html#DOCF142">(142)</a></h5>
+<p>To shift the text baseline for
+<em>part</em> of an output line&mdash;to set super- or subscripts, for
+instance&ndash;use the <code>\v</code> escape sequence.  See <a href="Page-Motions.html">Page Motions</a>.</p>
+<h5><a id="FOOT143" href="Manipulating-Spacing.html#DOCF143">(143)</a></h5>
+<p>See <a href="Page-Control.html">Page Control</a> and <a href="Other-Differences.html">Other Differences</a>.</p>
+<h5><a id="FOOT144" href="Manipulating-Spacing.html#DOCF144">(144)</a></h5>
+<p>See <a href="Drawing-Geometric-Objects.html">Drawing Geometric Objects</a>.</p>
+<h5><a id="FOOT145" href="Manipulating-Spacing.html#DOCF145">(145)</a></h5>
+<p>or geometric objects; see <a href="Drawing-Geometric-Objects.html">Drawing Geometric Objects</a></p>
+<h5><a id="FOOT146" href="Manipulating-Spacing.html#DOCF146">(146)</a></h5>
+<p>to the top-level diversion;
+see <a href="Diversions.html">Diversions</a></p>
+<h5><a id="FOOT147" href="Tabs-and-Fields.html#DOCF147">(147)</a></h5>
+<p>DWB 3.3,
+Plan&nbsp;9,
+and Heirloom Doctools
+<code>troff</code>s uses the register
+<code>.S</code>
+for this purpose,
+lack,
+and thus do not report,
+GNU
+<code>troff</code>&rsquo;s
+<code>T</code>
+extension to tab stop syntax.</p>
+<h5><a id="FOOT148" href="Tabs-and-Fields.html#DOCF148">(148)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT149" href="Tabs-and-Fields.html#DOCF149">(149)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT150" href="Leaders.html#DOCF150">(150)</a></h5>
+<p>Pronounce &ldquo;leader&rdquo; to rhyme with &ldquo;feeder&rdquo;; it
+refers to how the glyphs &ldquo;lead&rdquo; the eye across the page to the
+corresponding page number or other datum.</p>
+<h5><a id="FOOT151" href="Character-Translations.html#DOCF151">(151)</a></h5>
+<p>See <a href="GNU-troff-Internals.html">GNU <code>troff</code> Internals</a>,
+for more on this process.</p>
+<h5><a id="FOOT152" href="troff-and-nroff-Modes.html#DOCF152">(152)</a></h5>
+<p>A
+GNU
+<code>nroff</code> program is available for convenience;
+it runs
+GNU
+<code>troff</code> to perform formatting;
+see
+<cite>nroff<span class="roman">(1)</span></cite>.</p>
+<h5><a id="FOOT153" href="troff-and-nroff-Modes.html#DOCF153">(153)</a></h5>
+<p>See <a href="Conditionals-and-Loops.html">Conditionals and Loops</a>.</p>
+<h5><a id="FOOT154" href="Line-Layout.html#DOCF154">(154)</a></h5>
+<p>See <a href="Output-Line-Annotation.html">Output Line Annotation</a>.</p>
+<h5><a id="FOOT155" href="Line-Layout.html#DOCF155">(155)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT156" href="Line-Layout.html#DOCF156">(156)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>range</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT157" href="Line-Layout.html#DOCF157">(157)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT158" href="Line-Layout.html#DOCF158">(158)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>range</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT159" href="Line-Layout.html#DOCF159">(159)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT160" href="Line-Continuation.html#DOCF160">(160)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT161" href="Line-Continuation.html#DOCF161">(161)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.
+Historically,
+the
+<code>\c</code>
+escape sequence has proven challenging to characterize.
+Some sources say it &ldquo;connects the next input text&rdquo;
+(to the input line on which it appears);
+others describe it as &ldquo;interrupting&rdquo; text,
+on the grounds that a text line is interrupted without breaking,
+perhaps to inject a request invocation or macro call.</p>
+<h5><a id="FOOT162" href="Page-Control.html#DOCF162">(162)</a></h5>
+<p>See <a href="Diversions.html">Diversions</a>.</p>
+<h5><a id="FOOT163" href="Page-Control.html#DOCF163">(163)</a></h5>
+<p>See <a href="Page-Location-Traps.html">Page Location Traps</a>.</p>
+<h5><a id="FOOT164" href="Page-Control.html#DOCF164">(164)</a></h5>
+<p>See <a href="Diversions.html">Diversions</a>,
+for a comparison of
+<code>nl</code>
+with the
+<code>.h</code>
+and
+<code>.d</code>
+registers.</p>
+<h5><a id="FOOT165" href="Page-Control.html#DOCF165">(165)</a></h5>
+<p>See <a href="Page-Location-Traps.html">Page Location Traps</a>.</p>
+<h5><a id="FOOT166" href="Using-Fonts.html#DOCF166">(166)</a></h5>
+<p>Terminals and some typesetters have fonts that render at
+only one or two sizes.  As examples, take the <code>groff</code> <code>lj4</code>
+device&rsquo;s Lineprinter, and <code>lbp</code>&rsquo;s Courier and Elite faces.</p>
+<h5><a id="FOOT167" href="Using-Fonts.html#DOCF167">(167)</a></h5>
+<p>Font designers prepare
+families such that the styles share esthetic properties.</p>
+<h5><a id="FOOT168" href="Using-Fonts.html#DOCF168">(168)</a></h5>
+<p>Historically, the fonts <code>troff</code>s dealt with were not
+Free Software or, as with the Graphic Systems C/A/T, did not even exist
+in the digital domain.</p>
+<h5><a id="FOOT169" href="Using-Fonts.html#DOCF169">(169)</a></h5>
+<p>See <a href="Font-Description-File-Format.html">Font Description File Format</a>.</p>
+<h5><a id="FOOT170" href="Using-Fonts.html#DOCF170">(170)</a></h5>
+<p>See <a href="DESC-File-Format.html"><samp>DESC</samp> File Format</a>.</p>
+<h5><a id="FOOT171" href="Selecting-Fonts.html#DOCF171">(171)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category &lsquo;<samp>font</samp>&rsquo; or &lsquo;<samp>range</samp>&rsquo;,
+as appropriate.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT172" href="Selecting-Fonts.html#DOCF172">(172)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT173" href="Selecting-Fonts.html#DOCF173">(173)</a></h5>
+<p>See <a href="Output-Line-Annotation.html">Output Line Annotation</a>.</p>
+<h5><a id="FOOT174" href="Selecting-Fonts.html#DOCF174">(174)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT175" href="Selecting-Fonts.html#DOCF175">(175)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT176" href="Font-Families.html#DOCF176">(176)</a></h5>
+<p>See <a href="DESC-File-Format.html"><samp>DESC</samp> File Format</a>.</p>
+<h5><a id="FOOT177" href="Font-Families.html#DOCF177">(177)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT178" href="Font-Families.html#DOCF178">(178)</a></h5>
+<p>See <a href="Output-Line-Annotation.html">Output Line Annotation</a>.</p>
+<h5><a id="FOOT179" href="Font-Families.html#DOCF179">(179)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT180" href="Font-Mounting-Positions.html#DOCF180">(180)</a></h5>
+<p>See <a href="Device-and-Font-Description-Files.html">Device and Font Description Files</a>.</p>
+<h5><a id="FOOT181" href="Font-Mounting-Positions.html#DOCF181">(181)</a></h5>
+<p>See <a href="Compatibility-Mode.html">Compatibility Mode</a>.</p>
+<h5><a id="FOOT182" href="Font-Mounting-Positions.html#DOCF182">(182)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT183" href="Font-Mounting-Positions.html#DOCF183">(183)</a></h5>
+<p>GNU
+<code>troff</code> looks up fonts by name with a search that is
+O(<var>n</var>)
+in the length
+<var>n</var>
+of the dynamically sized mounting position list.</p>
+<h5><a id="FOOT184" href="Characters-and-Glyphs.html#DOCF184">(184)</a></h5>
+<p>Depending on the breadth
+of the output device&rsquo;s glyph repertoire,
+the characters
+<code>'</code>,
+<code>-</code>,
+<code>^</code>,
+<code>`</code>,
+and
+<code>~</code>
+can be exceptions to this rule.
+<code>&quot;</code>
+and
+<code>\</code>
+are not exceptions,
+but because they are syntactically meaningful to the formatter,
+access to their glyphs
+may require use of special characters
+(or changing or disabling the escape character).
+See <cite>groff_char<span class="roman">(7)</span></cite>.</p>
+<h5><a id="FOOT185" href="Characters-and-Glyphs.html#DOCF185">(185)</a></h5>
+<p>Fonts
+do not necessarily arrange their glyphs
+per a standard character encoding.</p>
+<h5><a id="FOOT186" href="Characters-and-Glyphs.html#DOCF186">(186)</a></h5>
+<p>See <a href="Strings.html">Strings</a>.</p>
+<h5><a id="FOOT187" href="Characters-and-Glyphs.html#DOCF187">(187)</a></h5>
+<p>See <a href="Device-and-Font-Description-Files.html">Device and Font Description Files</a>.</p>
+<h5><a id="FOOT188" href="Characters-and-Glyphs.html#DOCF188">(188)</a></h5>
+<p>Not all versions of the
+<code>man</code>
+program support the
+<samp>-T</samp>
+option;
+use the subsequent example for an alternative.</p>
+<h5><a id="FOOT189" href="Characters-and-Glyphs.html#DOCF189">(189)</a></h5>
+<p>This is &ldquo;Normalization Form D&rdquo;
+as documented in Unicode Standard Annex #15
+(<a href="https://unicode.org/reports/tr15/">https://unicode.org/reports/tr15/</a>).</p>
+<h5><a id="FOOT190" href="Characters-and-Glyphs.html#DOCF190">(190)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category &lsquo;<samp>char</samp>&rsquo;.
+Plan&nbsp;9
+<code>troff</code>, uniquely,
+formats
+<var>name</var>
+as text.</p>
+<h5><a id="FOOT191" href="Characters-and-Glyphs.html#DOCF191">(191)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT192" href="Characters-and-Glyphs.html#DOCF192">(192)</a></h5>
+<p>See <a href="Character-Classes.html">Character Classes</a>.</p>
+<h5><a id="FOOT193" href="Characters-and-Glyphs.html#DOCF193">(193)</a></h5>
+<p>This is the same as
+having a zero space factor in TeX.</p>
+<h5><a id="FOOT194" href="Characters-and-Glyphs.html#DOCF194">(194)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT195" href="Characters-and-Glyphs.html#DOCF195">(195)</a></h5>
+<p>See <a href="GNU-troff-Internals.html">GNU <code>troff</code> Internals</a>.</p>
+<h5><a id="FOOT196" href="Characters-and-Glyphs.html#DOCF196">(196)</a></h5>
+<p>See <a href="Character-Classes.html">Character Classes</a>.</p>
+<h5><a id="FOOT197" href="Characters-and-Glyphs.html#DOCF197">(197)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category &lsquo;<samp>char</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT198" href="Special-Fonts.html#DOCF198">(198)</a></h5>
+<p>See <a href="Font-Description-File-Format.html">Font Description File Format</a>.</p>
+<h5><a id="FOOT199" href="Font-Effects-and-Text-Underlining.html#DOCF199">(199)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT200" href="Font-Effects-and-Text-Underlining.html#DOCF200">(200)</a></h5>
+<p>See <a href="Output-Line-Annotation.html">Output Line Annotation</a>.</p>
+<h5><a id="FOOT201" href="Font-Effects-and-Text-Underlining.html#DOCF201">(201)</a></h5>
+<p>See <a href="Compatibility-Mode.html">Compatibility Mode</a>.</p>
+<h5><a id="FOOT202" href="Font-Effects-and-Text-Underlining.html#DOCF202">(202)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT203" href="Font-Effects-and-Text-Underlining.html#DOCF203">(203)</a></h5>
+<p>See <a href="Output-Line-Annotation.html">Output Line Annotation</a>.</p>
+<h5><a id="FOOT204" href="Font-Effects-and-Text-Underlining.html#DOCF204">(204)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT205" href="Ligatures-and-Kerning.html#DOCF205">(205)</a></h5>
+<p>A
+monospaced font may possess ligature glyphs,
+but they nevertheless seldom see use to set text.</p>
+<h5><a id="FOOT206" href="Ligatures-and-Kerning.html#DOCF206">(206)</a></h5>
+<p>See <a href="Font-Description-File-Format.html">Font Description File Format</a>.</p>
+<h5><a id="FOOT207" href="Dummy-Characters.html#DOCF207">(207)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT208" href="Dummy-Characters.html#DOCF208">(208)</a></h5>
+<p>Opinions of this escape sequence&rsquo;s best name abound.
+&ldquo;Zero-width space&rdquo; is a popular misnomer: <code>roff</code> formatters do
+not treat it like a space; when filling, they do not break a line where
+<code>\&amp;</code> appears.  Ossanna called it a &ldquo;non-printing, zero-width
+character&rdquo;, but the character causes <em>output</em> even though it does
+not &ldquo;print&rdquo;.  If no output line is pending, the dummy character starts
+one.  Contrast an empty input document with one containing only
+<code>\&amp;</code>.  The former produces no output; the latter, a blank page.</p>
+<h5><a id="FOOT209" href="Manipulating-Type-Size-and-Vertical-Spacing.html#DOCF209">(209)</a></h5>
+<p>In text fonts, parentheses are often the tallest
+glyphs, but a font&rsquo;s glyphs may not match the nominal type size!  In the
+standard PostScript font families, 10-point Times sets better with
+9-point Helvetica and 11-point Courier than if all were used at
+10&nbsp;points.  Recall the <code>fzoom</code> request in <a href="Selecting-Fonts.html">Selecting Fonts</a> for a remedy.</p>
+<h5><a id="FOOT210" href="Manipulating-Type-Size-and-Vertical-Spacing.html#DOCF210">(210)</a></h5>
+<p>Rhyme with &ldquo;sledding&rdquo;; mechanical typography
+used lead metal (Latin <em>plumbum</em>).</p>
+<h5><a id="FOOT211" href="Manipulating-Type-Size-and-Vertical-Spacing.html#DOCF211">(211)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT212" href="Changing-the-Type-Size.html#DOCF212">(212)</a></h5>
+<p>The claim appears to have been true of Ossanna
+<code>troff</code> for the C/A/T device; Kernighan made device-independent
+<code>troff</code> more flexible.</p>
+<h5><a id="FOOT213" href="Changing-the-Type-Size.html#DOCF213">(213)</a></h5>
+<p>See <a href="Using-Fractional-Type-Sizes.html">Using Fractional Type Sizes</a>.</p>
+<h5><a id="FOOT214" href="Changing-the-Type-Size.html#DOCF214">(214)</a></h5>
+<p>In compatibility mode only, a non-zero
+<var>n</var> must be in the range 4&ndash;39.
+See <a href="Compatibility-Mode.html">Compatibility Mode</a>.</p>
+<h5><a id="FOOT215" href="Changing-the-Type-Size.html#DOCF215">(215)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT216" href="Changing-the-Type-Size.html#DOCF216">(216)</a></h5>
+<p>See <a href="Output-Line-Annotation.html">Output Line Annotation</a>.</p>
+<h5><a id="FOOT217" href="Changing-the-Type-Size.html#DOCF217">(217)</a></h5>
+<p>The
+output device&rsquo;s
+<samp>DESC</samp>
+file specifies which type sizes are normally allowed;
+see <a href="DESC-File-Format.html"><samp>DESC</samp> File Format</a>.</p>
+<h5><a id="FOOT218" href="Changing-the-Type-Size.html#DOCF218">(218)</a></h5>
+<p>See <a href="Using-Fractional-Type-Sizes.html">Using Fractional Type Sizes</a>.</p>
+<h5><a id="FOOT219" href="Changing-the-Vertical-Spacing.html#DOCF219">(219)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category &lsquo;<samp>range</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT220" href="Changing-the-Vertical-Spacing.html#DOCF220">(220)</a></h5>
+<p>See <a href="Diversions.html">Diversions</a>.</p>
+<h5><a id="FOOT221" href="Changing-the-Vertical-Spacing.html#DOCF221">(221)</a></h5>
+<p>See <a href="Vertical-Position-Traps.html">Vertical Position Traps</a>.</p>
+<h5><a id="FOOT222" href="Changing-the-Vertical-Spacing.html#DOCF222">(222)</a></h5>
+<p>See <a href="The-Implicit-Page-Trap.html">The Implicit Page Trap</a>.</p>
+<h5><a id="FOOT223" href="Changing-the-Vertical-Spacing.html#DOCF223">(223)</a></h5>
+<p>See <a href="Output-Line-Annotation.html">Output Line Annotation</a>.</p>
+<h5><a id="FOOT224" href="Changing-the-Vertical-Spacing.html#DOCF224">(224)</a></h5>
+<p>See <a href="Diversions.html">Diversions</a>.</p>
+<h5><a id="FOOT225" href="Changing-the-Vertical-Spacing.html#DOCF225">(225)</a></h5>
+<p>See <a href="Page-Location-Traps.html">Page Location Traps</a>.</p>
+<h5><a id="FOOT226" href="Using-Fractional-Type-Sizes.html#DOCF226">(226)</a></h5>
+<p>See <a href="Device-and-Font-Description-Files.html">Device and Font Description Files</a>.</p>
+<h5><a id="FOOT227" href="Using-Fractional-Type-Sizes.html#DOCF227">(227)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT228" href="Colors.html#DOCF228">(228)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT229" href="Colors.html#DOCF229">(229)</a></h5>
+<p>These
+are known vulgarly as &ldquo;ANSI&rdquo; colors, after its X3.64 standard, now
+withdrawn.</p>
+<h5><a id="FOOT230" href="Colors.html#DOCF230">(230)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT231" href="Colors.html#DOCF231">(231)</a></h5>
+<p>See <a href="Output-Line-Annotation.html">Output Line Annotation</a>.</p>
+<h5><a id="FOOT232" href="Colors.html#DOCF232">(232)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT233" href="Colors.html#DOCF233">(233)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT234" href="Colors.html#DOCF234">(234)</a></h5>
+<p>See <a href="Output-Line-Annotation.html">Output Line Annotation</a>.</p>
+<h5><a id="FOOT235" href="Strings.html#DOCF235">(235)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>mac</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT236" href="Strings.html#DOCF236">(236)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT237" href="Strings.html#DOCF237">(237)</a></h5>
+<p>See <a href="Parameters.html">Parameters</a>.</p>
+<h5><a id="FOOT238" href="Strings.html#DOCF238">(238)</a></h5>
+<p>See <a href="Diversions.html">Diversions</a>.</p>
+<h5><a id="FOOT239" href="Strings.html#DOCF239">(239)</a></h5>
+<p>See <a href="Punning-Names.html">Punning Names</a>.</p>
+<h5><a id="FOOT240" href="Strings.html#DOCF240">(240)</a></h5>
+<p>See <a href="Writing-Macros.html">Writing Macros</a>.</p>
+<h5><a id="FOOT241" href="Strings.html#DOCF241">(241)</a></h5>
+<p>See <a href="Compatibility-Mode.html">Compatibility Mode</a>.</p>
+<h5><a id="FOOT242" href="Strings.html#DOCF242">(242)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT243" href="Strings.html#DOCF243">(243)</a></h5>
+<p>See <a href="Punning-Names.html">Punning Names</a>.</p>
+<h5><a id="FOOT244" href="Strings.html#DOCF244">(244)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT245" href="Strings.html#DOCF245">(245)</a></h5>
+<p>See <a href="GNU-troff-Internals.html">GNU <code>troff</code> Internals</a>,
+for details of nodes inserted automatically by
+GNU
+<code>troff</code>.</p>
+<h5><a id="FOOT246" href="Strings.html#DOCF246">(246)</a></h5>
+<p>It also
+emits a warning in category
+&lsquo;<samp>range</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT247" href="Strings.html#DOCF247">(247)</a></h5>
+<p>See
+<cite>groff_char<span class="roman">(7)</span>.</cite></p>
+<h5><a id="FOOT248" href="Strings.html#DOCF248">(248)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>mac</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT249" href="Strings.html#DOCF249">(249)</a></h5>
+<p>See <a href="Writing-Macros.html">Writing Macros</a>.</p>
+<h5><a id="FOOT250" href="Operators-in-Conditionals.html#DOCF250">(250)</a></h5>
+<p>We refer to
+<code>vtroff</code>,
+which converted the C/A/T command stream
+produced by early-vintage <acronym>AT&amp;T</acronym>
+<code>troff</code>
+to input suitable for Versatec and Benson-Varian plotters.</p>
+<h5><a id="FOOT251" href="Operators-in-Conditionals.html#DOCF251">(251)</a></h5>
+<p>Strictly,
+letters not otherwise recognized
+<em>are</em>
+treated as output comparison delimiters.
+A portable document avoids using letters not in the list above;
+for example,
+Plan&nbsp;9
+<code>troff</code> uses
+&lsquo;<samp>h</samp>&rsquo;
+to test a mode it calls
+<code>htmlroff</code>,
+and GNU
+<code>troff</code> may provide additional operators in the future.</p>
+<h5><a id="FOOT252" href="Operators-in-Conditionals.html#DOCF252">(252)</a></h5>
+<p>Because formatting of the comparands takes place
+in a dummy environment,
+vertical motions within them cannot spring traps.
+See <a href="Traps.html">Traps</a>.</p>
+<h5><a id="FOOT253" href="Operators-in-Conditionals.html#DOCF253">(253)</a></h5>
+<p>All
+of this is to say that the lists of nodes created by formatting
+<var>xxx</var> and <var>yyy</var> must be identical.
+See <a href="GNU-troff-Internals.html">GNU <code>troff</code> Internals</a>.</p>
+<h5><a id="FOOT254" href="Operators-in-Conditionals.html#DOCF254">(254)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT255" href="Operators-in-Conditionals.html#DOCF255">(255)</a></h5>
+<p>This bizarre behavior maintains compatibility with
+<acronym>AT&amp;T</acronym> <code>troff</code>.</p>
+<h5><a id="FOOT256" href="Conditional-Blocks.html#DOCF256">(256)</a></h5>
+<p>When its parser can tell
+that a brace escape sequence is useless,
+GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>style</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT257" href="Conditional-Blocks.html#DOCF257">(257)</a></h5>
+<p>See <a href="while.html">while</a>.</p>
+<h5><a id="FOOT258" href="while.html#DOCF258">(258)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT259" href="while.html#DOCF259">(259)</a></h5>
+<p>unless you redefine it</p>
+<h5><a id="FOOT260" href="while.html#DOCF260">(260)</a></h5>
+<p>&ldquo;somewhat less&rdquo; because
+things other than macro calls can be on the input stack</p>
+<h5><a id="FOOT261" href="Writing-Macros.html#DOCF261">(261)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT262" href="Writing-Macros.html#DOCF262">(262)</a></h5>
+<p>While it is possible to define and
+call a macro &lsquo;<samp>.</samp>&rsquo;, you can&rsquo;t use it as an end macro: during a macro
+definition, &lsquo;<samp>..</samp>&rsquo; is never handled as calling &lsquo;<samp>.</samp>&rsquo;, even if
+&lsquo;<samp>.de <var>name</var> .</samp>&rsquo; explicitly precedes it.</p>
+<h5><a id="FOOT263" href="Writing-Macros.html#DOCF263">(263)</a></h5>
+<p>Its structure is
+adapted from, and isomorphic to, part of a solution by Tadziu Hoffman to
+the problem of reflowing text multiple times to find an optimal
+configuration for it.
+<a href="https://lists.gnu.org/archive/html/groff/2008-12/msg00006.html">https://lists.gnu.org/archive/html/groff/2008-12/msg00006.html</a></p>
+<h5><a id="FOOT264" href="Writing-Macros.html#DOCF264">(264)</a></h5>
+<p>as
+<samp>trace.tmac</samp>
+does</p>
+<h5><a id="FOOT265" href="Parameters.html#DOCF265">(265)</a></h5>
+<p>See <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT266" href="Parameters.html#DOCF266">(266)</a></h5>
+<p>If they were not,
+parameter interpolations would be similar to command-line
+parameters&mdash;fixed for the entire duration of a <code>roff</code> program&rsquo;s
+run.  The advantage of interpolating <code>\$</code> escape sequences even in
+copy mode is that they can interpolate different contents from one call
+to the next, like function parameters in a procedural language.  The
+additional escape character is the price of this power.</p>
+<h5><a id="FOOT267" href="Parameters.html#DOCF267">(267)</a></h5>
+<p>See <a href="Punning-Names.html">Punning Names</a>.</p>
+<h5><a id="FOOT268" href="Copy-Mode.html#DOCF268">(268)</a></h5>
+<p>Compare this to the
+<code>\def</code> and <code>\edef</code> commands in TeX.</p>
+<h5><a id="FOOT269" href="Copy-Mode.html#DOCF269">(269)</a></h5>
+<p>These are lightly adapted from the <code>groff</code>
+implementation of the <samp>ms</samp> macros.</p>
+<h5><a id="FOOT270" href="Page-Motions.html#DOCF270">(270)</a></h5>
+<p>See <a href="Page-Location-Traps.html">Page Location Traps</a>.</p>
+<h5><a id="FOOT271" href="Page-Motions.html#DOCF271">(271)</a></h5>
+<p>See <a href="Traps.html">Traps</a>.</p>
+<h5><a id="FOOT272" href="Page-Motions.html#DOCF272">(272)</a></h5>
+<p>At the
+<code>grops</code>
+defaults of 10-point type on 12-point vertical spacing,
+the difference between half a vee and half an em can be subtle:
+large spacings,
+as configured by
+&lsquo;<samp>.vs .5i</samp>&rsquo;
+for example,
+make it obvious.</p>
+<h5><a id="FOOT273" href="Output-Line-Annotation.html#DOCF273">(273)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT274" href="Output-Line-Annotation.html#DOCF274">(274)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT275" href="Output-Line-Annotation.html#DOCF275">(275)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT276" href="Output-Line-Annotation.html#DOCF276">(276)</a></h5>
+<p>Historically,
+tools named
+<code>nrchbar</code>
+and
+<code>changebar</code>
+were developed for marking changes with margin characters
+and could be found in archives of the
+<code>comp.sources.unix</code>
+Usenet group.
+Some proprietary Unices also offer(ed) a
+<code>diffmk</code>
+program.</p>
+<h5><a id="FOOT277" href="Drawing-Geometric-Objects.html#DOCF277">(277)</a></h5>
+<p>See <a href="Graphics-Commands.html">Graphics Commands</a>.</p>
+<h5><a id="FOOT278" href="Drawing-Geometric-Objects.html#DOCF278">(278)</a></h5>
+<p>See <a href="Colors.html">Colors</a>.</p>
+<h5><a id="FOOT279" href="Drawing-Geometric-Objects.html#DOCF279">(279)</a></h5>
+<p>(<var>hc</var>, <var>vc</var>) is adjusted to the point nearest
+the perpendicular bisector of the arc&rsquo;s chord.</p>
+<h5><a id="FOOT280" href="Drawing-Geometric-Objects.html#DOCF280">(280)</a></h5>
+<p>DWB
+and Heirloom Doctools
+<code>troff</code>s
+do neither.</p>
+<h5><a id="FOOT281" href="Vertical-Position-Traps.html#DOCF281">(281)</a></h5>
+<p>See <a href="The-Implicit-Page-Trap.html">The Implicit Page Trap</a>.</p>
+<h5><a id="FOOT282" href="Page-Location-Traps.html#DOCF282">(282)</a></h5>
+<p>A trap
+planted at
+&lsquo;<samp>20i</samp>&rsquo;
+or
+&lsquo;<samp>-30i</samp>&rsquo;
+cannot spring on a page of length
+&lsquo;<samp>11i</samp>&rsquo;.</p>
+<h5><a id="FOOT283" href="Page-Location-Traps.html#DOCF283">(283)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT284" href="Page-Location-Traps.html#DOCF284">(284)</a></h5>
+<p>It may help to think of each trap location as
+maintaining a queue; <code>wh</code> operates on the head of the queue, and
+<code>ch</code> operates on its tail.  Only the trap at the head of the queue
+is visible.</p>
+<h5><a id="FOOT285" href="The-Implicit-Page-Trap.html#DOCF285">(285)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT286" href="The-Implicit-Page-Trap.html#DOCF286">(286)</a></h5>
+<p>See <a href="Diversions.html">Diversions</a>.</p>
+<h5><a id="FOOT287" href="Diversion-Traps.html#DOCF287">(287)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT288" href="End_002dof_002dinput-Traps.html#DOCF288">(288)</a></h5>
+<p>While processing an
+end-of-input macro, the formatter assumes that the next page break must
+be the last; it goes into &ldquo;sudden death overtime&rdquo;.</p>
+<h5><a id="FOOT289" href="Diversions.html#DOCF289">(289)</a></h5>
+<p>See <a href="GNU-troff-Internals.html">GNU <code>troff</code> Internals</a>.</p>
+<h5><a id="FOOT290" href="Diversions.html#DOCF290">(290)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>mac</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT291" href="Diversions.html#DOCF291">(291)</a></h5>
+<p>See <a href="Environments.html">Environments</a>.</p>
+<h5><a id="FOOT292" href="Diversions.html#DOCF292">(292)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>di</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT293" href="Diversions.html#DOCF293">(293)</a></h5>
+<p>Thus, the &ldquo;water&rdquo;
+gets &ldquo;higher&rdquo; proceeding <em>down</em> the page.</p>
+<h5><a id="FOOT294" href="Diversions.html#DOCF294">(294)</a></h5>
+<p>See <a href="Postprocessor-Access.html">Postprocessor Access</a>.</p>
+<h5><a id="FOOT295" href="Punning-Names.html#DOCF295">(295)</a></h5>
+<p>We must
+double the backslash.
+Recall <a href="Copy-Mode.html">Copy Mode</a>.</p>
+<h5><a id="FOOT296" href="Environments.html#DOCF296">(296)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT297" href="Environments.html#DOCF297">(297)</a></h5>
+<p>This quantity
+is also known as the
+<i>advance width</i>;
+recall the
+<code>cs</code>
+request description in <a href="Special-Fonts.html#Artificial-Fonts">Artificial Fonts</a>.</p>
+<h5><a id="FOOT298" href="Host-System-Service-Access.html#DOCF298">(298)</a></h5>
+<p>GNU
+<code>troff</code> emits a warning in category
+&lsquo;<samp>file</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT299" href="Host-System-Service-Access.html#DOCF299">(299)</a></h5>
+<p>See <a href="GNU-troff-Output.html">GNU <code>troff</code> Output</a>.</p>
+<h5><a id="FOOT300" href="Host-System-Service-Access.html#DOCF300">(300)</a></h5>
+<p>See <a href="GNU-troff-Internals.html">GNU <code>troff</code> Internals</a>.</p>
+<h5><a id="FOOT301" href="Host-System-Service-Access.html#DOCF301">(301)</a></h5>
+<p><acronym>POSIX</acronym>
+command environments
+and <code>roff</code> formatters employ different integer-to-Boolean
+interpretation conventions;
+a <acronym>POSIX</acronym> command exits with a zero status if it succeeds
+and a positive one if it fails,
+whereas a <code>roff</code> register
+tests &ldquo;true&rdquo; if it has a positive value.</p>
+<h5><a id="FOOT302" href="Host-System-Service-Access.html#DOCF302">(302)</a></h5>
+<p>See <a href="Debugging.html">Debugging</a>.</p>
+<h5><a id="FOOT303" href="Postprocessor-Access.html#DOCF303">(303)</a></h5>
+<p>See <a href="GNU-troff-Output.html">GNU <code>troff</code> Output</a>.</p>
+<h5><a id="FOOT304" href="Postprocessor-Access.html#DOCF304">(304)</a></h5>
+<p>See <a href="GNU-troff-Internals.html">GNU <code>troff</code> Internals</a>.</p>
+<h5><a id="FOOT305" href="Postprocessor-Access.html#DOCF305">(305)</a></h5>
+<p>When encountered,
+these produce warnings in category
+&lsquo;<samp>char</samp>&rsquo;.
+See <a href="Warnings.html">Warnings</a>.</p>
+<h5><a id="FOOT306" href="Postprocessor-Access.html#DOCF306">(306)</a></h5>
+<p>See <a href="Device-Control-Commands.html">Device Control Commands</a>.</p>
+<h5><a id="FOOT307" href="GNU-troff-Internals.html#DOCF307">(307)</a></h5>
+<p>When not in copy mode,
+the formatter does not tokenize the escape sequences
+<code>\f</code>,
+<code>\F</code>,
+<code>\H</code>,
+<code>\m</code>,
+<code>\M</code>,
+<code>\R</code>,
+<code>\s</code>,
+and
+<code>\S</code>,
+but instead updates
+its global register dictionary
+(<code>\R</code>),
+or the environment
+(all others).</p>
+<h5><a id="FOOT308" href="GNU-troff-Internals.html#DOCF308">(308)</a></h5>
+<p>GNU
+<code>troff</code>
+encodes tokens that aren&rsquo;t Unicode Basic Latin characters
+as code points in the C0 and C1 control ranges;
+we plan to move them to the Unicode Private Use Area (PUA)
+or to code points outside the Unicode encoding space
+in a future release.</p>
+<h5><a id="FOOT309" href="GNU-troff-Internals.html#DOCF309">(309)</a></h5>
+<p>Because
+GNU
+<code>troff</code>&rsquo;s internals are subject to revision,
+we do not show the output of these examples.
+The names and structures of node types may change over time.
+The <acronym>JSON</acronym> interpreter
+<cite>jq<span class="roman">(1)</span></cite>
+is not essential,
+but can be helpful in understanding the topology of the node trees
+populating output lines and diversions in particular.</p>
+<h5><a id="FOOT310" href="GNU-troff-Internals.html#DOCF310">(310)</a></h5>
+<p>You may
+wonder why a glyph node for
+&lsquo;<samp>hy</samp>&rsquo;
+exists when this example
+doesn&rsquo;t produce a hyphen in the output.
+That&rsquo;s because the hyphenation break is <em>discretionary</em>;
+at the time a word is formatted into nodes,
+GNU
+<code>troff</code> doesn&rsquo;t know where the output line will break.
+Later,
+when processing a pending output line,
+GNU
+<code>troff</code> has that knowledge,
+and iterates through the output line&rsquo;s node list,
+exercising its discretion to discard these hyphen glyph nodes
+everywhere except when hyphenating a word at the end of the line.</p>
+<h5><a id="FOOT311" href="Compatibility-Mode.html#DOCF311">(311)</a></h5>
+<p>The
+Graphic Systems C/A/T phototypesetter
+(the original device target for
+<acronym>AT&amp;T</acronym>
+<code>troff</code>)
+supported only a few discrete type sizes
+in the range 6&ndash;36 points,
+so Ossanna contrived a special case in the parser
+to do what the user must have meant.
+Kernighan warned of this in the 1992 revision
+of CSTR&nbsp;#54 (§2.3),
+and more recently,
+McIlroy referred to it as a &ldquo;living fossil&rdquo;.</p>
+<h5><a id="FOOT312" href="Other-Differences.html#DOCF312">(312)</a></h5>
+<p><cite>mandoc<span class="roman">(1)</span></cite>
+does not implement a
+<code>.f</code>
+register.</p>
+<h5><a id="FOOT313" href="Other-Differences.html#DOCF313">(313)</a></h5>
+<p>Thus,
+</p><div class="example">
+<pre class="example">.ll 10n
+\%antidisestablishmen\%tarianism
+.br
+\&amp;\%antidisestablishmen\%tarianism
+.pl \n(nlu
+</pre></div>
+<p>produces different results with each of the three formatters.</p>
+<h5><a id="FOOT314" href="Other-Differences.html#DOCF314">(314)</a></h5>
+<p>Naturally, if you&rsquo;ve changed
+the escape character, you need to prefix the <code>e</code> with whatever it
+is&mdash;and you&rsquo;ll likely get something other than a backslash in the
+output.</p>
+<h5><a id="FOOT315" href="Other-Differences.html#DOCF315">(315)</a></h5>
+<p><acronym>AT&amp;T</acronym>
+<code>troff</code>&rsquo;s font description files
+did not define the
+<code>rs</code>
+special character,
+but those of
+its descendant Heirloom Doctools
+<code>troff</code> do,
+as of its 060716 release (July 2006).</p>
+<h5><a id="FOOT316" href="Other-Differences.html#DOCF316">(316)</a></h5>
+<p>In
+GNU
+<code>troff</code>, node objects produce these commands;
+recall <a href="GNU-troff-Internals.html">GNU <code>troff</code> Internals</a>.</p>
+<h5><a id="FOOT317" href="File-Formats.html#DOCF317">(317)</a></h5>
+<p>GNU
+<code>troff</code> also reads files that don&rsquo;t satisfy
+the strict <acronym>POSIX</acronym> definition of a text file&mdash;for example,
+those lacking a final newline character&mdash;and the
+<code>cf</code>
+and
+<code>trf</code> requests read arbitrary files.
+Recall <a href="Host-System-Service-Access.html">Host System Service Access</a>.</p>
+<h5><a id="FOOT318" href="Device-and-Font-Description-Files.html#DOCF318">(318)</a></h5>
+<p>Plan&nbsp;9 <code>troff</code> has also abandoned the binary
+format.</p>
+<h5><a id="FOOT319" href="Font-Description-File-Format.html#DOCF319">(319)</a></h5>
+<p><code>groff</code> requests and escape sequences
+interpret non-negative integers as mounting positions instead.  Further,
+a font named &lsquo;<samp>0</samp>&rsquo; cannot be automatically mounted by the
+<code>fonts</code> directive of a <samp>DESC</samp> file.</p>
+<h5><a id="FOOT320" href="Font-Description-File-Format.html#DOCF320">(320)</a></h5>
+<p>On typesetters, this directive is misnamed since it
+starts a list of glyphs, not characters.</p>
+<h5><a id="FOOT321" href="Font-Description-File-Format.html#DOCF321">(321)</a></h5>
+<p>that is,
+any integer parsable
+by the C standard library&rsquo;s
+<cite>strtol<span class="roman">(3)</span></cite>
+function</p>
+<h5><a id="FOOT322" href="GNU-troff-Output.html#DOCF322">(322)</a></h5>
+<p>The parser
+for device-independent output can be found in the file
+<samp><var>groff-source-dir</var>/src/libs/libdriver/input.cpp</samp>.</p>
+<h5><a id="FOOT323" href="GNU-troff-Output.html#DOCF323">(323)</a></h5>
+<p>See &ldquo;A
+Typesetter-independent TROFF&rdquo;, Bell Labs CSTR&nbsp;#97, 1982.</p>
+</div><hr>
+<div class="header">
+<p>
+ &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

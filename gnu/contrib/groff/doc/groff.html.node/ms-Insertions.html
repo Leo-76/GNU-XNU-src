@@ -1,0 +1,267 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>ms Insertions (The GNU troff Manual)</title>
+
+<meta name="description" content="ms Insertions (The GNU troff Manual)">
+<meta name="keywords" content="ms Insertions (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="ms-Body-Text.html" rel="up" title="ms Body Text">
+<link href="ms-Footnotes.html" rel="next" title="ms Footnotes">
+<link href="ms-keeps-and-displays.html" rel="prev" title="ms keeps and displays">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="subsubsection" id="ms-Insertions">
+<div class="header">
+<p>
+Next: <a href="ms-Footnotes.html" accesskey="n" rel="next">Footnotes</a>, Previous: <a href="ms-keeps-and-displays.html" accesskey="p" rel="prev">Keeps, boxed keeps, and displays</a>, Up: <a href="ms-Body-Text.html" accesskey="u" rel="up">Body Text</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Tables_002c-figures_002c-equations_002c-and-references"></span><h4 class="subsubsection">4.6.5.9 Tables, figures, equations, and references</h4>
+<span id="index-ms-macros_002c-tables"></span>
+<span id="index-ms-macros_002c-figures"></span>
+<span id="index-ms-macros_002c-equations"></span>
+<span id="index-ms-macros_002c-references"></span>
+<span id="index-tables-_005bms_005d"></span>
+<span id="index-figures-_005bms_005d"></span>
+<span id="index-equations-_005bms_005d"></span>
+<span id="index-references-_005bms_005d"></span>
+
+<p><samp>ms</samp> often sees use with the <code>tbl</code>, <code>pic</code>, <code>eqn</code>,
+and <code>refer</code> preprocessors.
+<span id="index-tbl-1"></span>
+<span id="index-pic-1"></span>
+<span id="index-eqn-1"></span>
+<span id="index-refer-1"></span>
+Mark text meant for preprocessors by enclosing it in pairs of tokens
+as follows, with nothing between the dot and the macro name.
+Preprocessors match these tokens only at the start of an input line.
+The formatter interprets them as macro calls.
+</p>
+<dl class="def">
+<dt id="index-_002eTS"><span class="category">Macro: </span><span><strong><tt>.TS</tt></strong> <em>[<code>H</code>]</em><a href='#index-_002eTS' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-TS-_005bms_005d"></span>
+</dd><dt id="index-_002eTE"><span class="category">Macro: </span><span><strong><tt>.TE</tt></strong><a href='#index-_002eTE' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-TE-_005bms_005d"></span>
+<p>Demarcate a table to be processed by the
+<code>tbl</code>
+preprocessor.
+An
+<code>H</code>
+argument to
+<code>TS</code>
+instructs
+<samp>ms</samp>
+to repeat table rows
+(often column headings)
+at the top of each new page the table spans,
+if applicable;
+calling the
+<code>TH</code>
+macro marks the end of such rows.
+The GNU
+<cite>tbl<span class="roman">(1)</span></cite>
+man page provides a comprehensive reference
+to the preprocessor and offers examples of its use.
+</p></dd></dl>
+
+<dl class="def">
+<dt id="index-_002ePS"><span class="category">Macro: </span><span><strong><tt>.PS</tt></strong> <em><var>h</var> <var>v</var></em><a href='#index-_002ePS' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-PS-_005bms_005d"></span>
+</dd><dt id="index-_002ePE"><span class="category">Macro: </span><span><strong><tt>.PE</tt></strong><a href='#index-_002ePE' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-PE-_005bms_005d"></span>
+</dd><dt id="index-_002ePF"><span class="category">Macro: </span><span><strong><tt>.PF</tt></strong><a href='#index-_002ePF' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-PF-_005bms_005d"></span>
+<p><code>PS</code>
+begins a picture to be processed by the
+<code>pic</code>
+preprocessor;
+either of
+<code>PE</code>
+or
+<code>PF</code>
+ends it,
+the latter with &ldquo;flyback&rdquo; to the vertical position at its top.
+Create
+<code>pic</code>
+input manually or with a program such as
+<code>xfig</code>.
+<var>h</var>
+and
+<var>v</var>
+are the horizontal and vertical dimensions of the picture;
+<code>pic</code>
+supplies them automatically.
+</p></dd></dl>
+
+<dl class="def">
+<dt id="index-_002eEQ"><span class="category">Macro: </span><span><strong><tt>.EQ</tt></strong> <em>[<span class="roman"><i>align</i></span> [<span class="roman"><i>label</i></span>]]</em><a href='#index-_002eEQ' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-EQ-_005bms_005d"></span>
+</dd><dt id="index-_002eEN"><span class="category">Macro: </span><span><strong><tt>.EN</tt></strong><a href='#index-_002eEN' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-EN-_005bms_005d"></span>
+<p>Demarcate an equation to be processed by the <code>eqn</code> preprocessor.
+The equation is centered by default; <var>align</var> can be &lsquo;<samp>C</samp>&rsquo;,
+&lsquo;<samp>L</samp>&rsquo;, or &lsquo;<samp>I</samp>&rsquo; to (explicitly) center, left-align, or indent it
+by the amount stored in the <code>DI</code> register, respectively.  If
+specified, <var>label</var> is set right-aligned.
+</p></dd></dl>
+
+<dl class="def">
+<dt id="index-_002e_005b"><span class="category">Macro: </span><span><strong><tt>.[</tt></strong><a href='#index-_002e_005b' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005b-_005bms_005d"></span>
+</dd><dt id="index-_002e_005d"><span class="category">Macro: </span><span><strong><tt>.]</tt></strong><a href='#index-_002e_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005d-_005bms_005d"></span>
+<p>Demarcate a bibliographic citation to be processed by the
+<code>refer</code>
+preprocessor.
+<cite>refer<span class="roman">(1)</span></cite>
+provides a comprehensive reference
+to the preprocessor
+and the format of its bibliographic database.
+</p></dd></dl>
+
+<p>When <code>refer</code> emits collected references (as might be done on a
+&ldquo;Works Cited&rdquo; page), it interpolates the <code>REFERENCES</code> string as
+an unnumbered heading (<code>SH</code>).
+</p>
+<span id="Example-multi_002dpage-table"></span><span id="index-table_002c-multi_002dpage_002c-example-_005bms_005d"></span>
+<span id="index-multi_002dpage-table-example-_005bms_005d"></span>
+<p>The following is an example of how to set up a table that may print
+across two or more pages.
+</p>
+<div class="example">
+<pre class="example">.TS H
+allbox;
+Cb | Cb .
+Part&rarr;Description
+_
+.TH
+.T&amp;
+GH-1978&rarr;Fribulating gonkulator
+<span class="roman">&hellip;the rest of the table follows&hellip;</span>
+.TE
+</pre></div>
+
+<p>Attempting to place a multi-page table inside a keep can lead to
+unpleasant results, particularly if the <code>tbl</code> <code>allbox</code> option
+is used.
+</p>
+<span id="index-equation-example-_005bms_005d"></span>
+<p>Mathematics can be typeset using the language of the <code>eqn</code>
+preprocessor.
+</p>
+<div class="example">
+<pre class="example">.EQ C (\*[SN-NO-DOT]a)
+p ~ = ~ q sqrt { ( 1 + ~ ( x / q sup 2 ) }
+.EN
+</pre></div>
+
+<p>This input formats a labelled equation.  We used the <code>SN-NO-DOT</code>
+string to base the equation label on the current heading number, giving
+us more flexibility to reorganize the document.
+</p>
+<p>Create diagrams with
+<code>pic</code>.
+</p>
+<div class="example">
+<pre class="example">.PS
+circle &quot;input&quot;;
+arrow;
+box width 1.5i &quot;\f[CR]groff -Rept -ms\f[]&quot;;
+arrow;
+circle &quot;output&quot;;
+.PE
+</pre></div>
+
+<p><code>groff</code> options run preprocessors on the input:
+<samp>-e</samp>
+for
+<code>eqn</code>,
+<samp>-p</samp>
+for
+<code>pic</code>,
+<samp>-R</samp>
+for
+<code>refer</code>,
+and
+<samp>-t</samp>
+for
+<code>tbl</code>.
+</p>
+
+</div>
+<hr>
+<div class="header">
+<p>
+Next: <a href="ms-Footnotes.html">Footnotes</a>, Previous: <a href="ms-keeps-and-displays.html">Keeps, boxed keeps, and displays</a>, Up: <a href="ms-Body-Text.html">Body Text</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

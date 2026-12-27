@@ -1,0 +1,329 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>Selecting Fonts (The GNU troff Manual)</title>
+
+<meta name="description" content="Selecting Fonts (The GNU troff Manual)">
+<meta name="keywords" content="Selecting Fonts (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="Using-Fonts.html" rel="up" title="Using Fonts">
+<link href="Font-Families.html" rel="next" title="Font Families">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="subsection" id="Selecting-Fonts">
+<div class="header">
+<p>
+Next: <a href="Font-Families.html" accesskey="n" rel="next">Font Families</a>, Up: <a href="Using-Fonts.html" accesskey="u" rel="up">Using Fonts</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Changing-Fonts"></span><span id="Selecting-Fonts-1"></span><h4 class="subsection">5.19.1 Selecting Fonts</h4>
+<span id="index-font_002c-selection"></span>
+
+<p>We use <em>font</em> to refer to any of several means of identifying a
+typeface: by its mounting position (&lsquo;<samp>3</samp>&rsquo;), by its identifier
+(&lsquo;<samp>TB</samp>&rsquo;), or by an abstract style (&lsquo;<samp>B</samp>&rsquo;) to be combined with the
+default family.
+</p>
+<dl class="def">
+<dt id="index-_002eft"><span class="category">Request: </span><span><strong><tt>.ft</tt></strong> <em>[<span class="roman"><i>font</i></span>]</em><a href='#index-_002eft' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-ft"></span>
+</dd><dt id="index-_005cff"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\f</tt><span class="roman"><i>f</i></span><tt></tt></strong><a href='#index-_005cff' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005cf"></span>
+</dd><dt id="index-_005cf_0028fn"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\f(</tt><span class="roman"><i>fn</i></span><tt></tt></strong><a href='#index-_005cf_0028fn' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cf_005bfont_005d"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\f[</tt><span class="roman"><i>font</i></span><tt>]</tt></strong><a href='#index-_005cf_005bfont_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cn_005b_002efn_005d"><span class="category">Register: </span><span><strong><tt>\n[.fn]</tt></strong><a href='#index-_005cn_005b_002efn_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002efn"></span>
+<span id="index-changing-fonts-_0028ft_002c-_005cf_0029"></span>
+<span id="index-fonts_002c-changing-_0028ft_002c-_005cf_0029"></span>
+<span id="index-sty-request_002c-and-changing-fonts"></span>
+<span id="index-fam-request_002c-and-changing-fonts"></span>
+<span id="index-_005cF_002c-and-changing-fonts"></span>
+<span id="index-styles"></span>
+<span id="index-family"></span>
+<span id="index-DESC"></span>
+<span id="index-selecting-the-previous-font-_0028ft_0029"></span>
+<span id="index-previous-font_002c-selecting-_0028ft_0029"></span>
+<span id="index-font_002c-previous_002c-selecting-_0028ft_0029"></span>
+<p>Select the typeface
+<var>font</var>.
+If
+<var>font</var>
+is a non-negative integer,
+the formatter interprets it as a mounting position;
+the font mounted there is selected.
+If that position refers to an abstract style,
+GNU
+<code>troff</code> combines it with the default family
+(see
+<code>fam</code>
+and
+<code>\F</code>
+below)
+to make a resolved font name.
+If
+<var>font</var>
+is
+&lsquo;<samp>DESC</samp>&rsquo;,
+if the mounting position is not an abstract style
+and no font is mounted there,
+or if the mounting position is negative,
+the formatter ignores the request.<a id="DOCF171" href="groff.html_fot.html#FOOT171"><sup>171</sup></a>
+If the argument is absent or
+&lsquo;<samp>P</samp>&rsquo;,
+the formatter selects the previously used typeface
+and makes the current selection the previous one;
+if there is no previous font selection,
+the formatter ignores the request.
+These data are associated
+with the environment.<a id="DOCF172" href="groff.html_fot.html#FOOT172"><sup>172</sup></a>
+</p>
+<span id="index-automatic-font-mounting"></span>
+<span id="index-font-mounting_002c-automatic"></span>
+<span id="index-mounting_002c-font_002c-automatic"></span>
+<p>The resolved font name is subject to translation (see request <code>ftr</code>
+below).  Next, the (possibly translated) font name&rsquo;s mounting position
+is looked up; if not mounted, <var>font</var> is sought on the file system as
+a font description file and, if located, automatically mounted at the
+next available position (see register <code>.fp</code> below).  If the font
+was mounted using an identifier different from its font description file
+name (see request <code>fp</code> below), that file name is then sought.  If a
+font description file for the resolved font name is not found, GNU
+<code>troff</code> emits a warning in category &lsquo;<samp>font</samp>&rsquo; and ignores the
+request.
+</p>
+<p>The
+<code>\f</code>
+escape sequence is similar,
+accepting names or mounting positions of one character
+<var>f</var>,
+two characters
+<var>fn</var>,
+or arbitrary length
+<var>font</var>.
+<span id="index-previous-font_002c-selecting-_0028_005cf_005b_005d_002c-_005cfP_0029"></span>
+<span id="index-font_002c-previous_002c-selecting-_0028_005cf_005b_005d_002c-_005cfP_0029"></span>
+&lsquo;<samp>\f[]</samp>&rsquo;
+selects the previous font.
+GNU
+<code>troff</code> supports the syntax form
+&lsquo;<samp>\fP</samp>&rsquo;
+for compatibility with <acronym>AT&amp;T</acronym>
+<code>troff</code>, and
+&lsquo;<samp>\f[P]</samp>&rsquo;
+for consistency.
+</p>
+<div class="example">
+<pre class="example">eggs, bacon,
+.ft I
+spam,
+.ft
+and sausage.
+.br
+eggs, bacon, \fIspam,\fP and sausage.
+    &rArr; eggs, bacon, <i>spam,</i> and sausage.
+    &rArr; eggs, bacon, <i>spam,</i> and sausage.
+</pre></div>
+
+<p>The read-only,
+string-valued register
+<code>.fn</code>
+reports the resolved
+(and translated,
+as applicable)
+name of the selected font.
+Copy its value to a string to save it for later use.
+</p>
+<div class="example">
+<pre class="example">.ds saved-font \n[.fn]
+<span class="roman">&hellip; <i>text involving many font changes</i> &hellip;</span>
+.ft \*[saved-font]
+</pre></div>
+
+<span id="index-_005cf-escape-sequence_002c-untokenized-on-input"></span>
+<span id="index-untokenized-escape-sequence_002c-_005cf"></span>
+<p>The formatter does not tokenize
+<code>\f</code>
+when reading it;
+it thus can be used in requests that expect a single-character argument.
+We can assign a font to a margin character
+as follows.<a id="DOCF173" href="groff.html_fot.html#FOOT173"><sup>173</sup></a>
+</p>
+<div class="example">
+<pre class="example">.mc \f[I]x\f[]
+</pre></div>
+</dd></dl>
+
+<dl class="def">
+<dt id="index-_002eftr"><span class="category">Request: </span><span><strong><tt>.ftr</tt></strong> <em>f [<span class="roman"><i>g</i></span>]</em><a href='#index-_002eftr' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-ftr"></span>
+<span id="index-font-translation-_0028ftr_0029"></span>
+<span id="index-ft-request_002c-and-font-translations"></span>
+<span id="index-ul-request_002c-and-font-translations"></span>
+<span id="index-bd-request_002c-and-font-translations"></span>
+<span id="index-_005cf_002c-and-font-translations"></span>
+<span id="index-cs-request_002c-and-font-translations"></span>
+<span id="index-tkf-request_002c-and-font-translations"></span>
+<span id="index-special-request_002c-and-font-translations"></span>
+<span id="index-fspecial-request_002c-and-font-translations"></span>
+<span id="index-fp-request_002c-and-font-translations"></span>
+<span id="index-sty-request_002c-and-font-translations"></span>
+<span id="index-if-request_002c-and-font-translations"></span>
+<span id="index-ie-request_002c-and-font-translations"></span>
+<span id="index-while-request_002c-and-font-translations"></span>
+<p>Translate font name&nbsp;<var>f</var> to&nbsp;<var>g</var>.  Where the <code>\f</code>
+escape sequence,
+the <code>F</code> and <code>S</code> conditional expression operators,
+and
+the <code>ft</code>, <code>ul</code>, <code>bd</code>, <code>cs</code>, <code>tkf</code>,
+<code>special</code>, <code>fspecial</code>, <code>fp</code>, or <code>sty</code> requests refer
+to&nbsp;<var>f</var>, GNU <code>troff</code> uses <var>g</var> instead.  Omit <var>g</var>
+or repeat <var>f</var> as&nbsp;<var>g</var> to untranslate <var>f</var>.  <var>f</var> and
+<var>g</var> need not be mounted fonts.
+</p>
+<p>Obtain a report of font translations defined by
+<code>ftr</code>
+on the standard error stream with the
+<code>pftr</code>
+request.<a id="DOCF174" href="groff.html_fot.html#FOOT174"><sup>174</sup></a>
+</p></dd></dl>
+
+<dl class="def">
+<dt id="index-_002efzoom"><span class="category">Request: </span><span><strong><tt>.fzoom</tt></strong> <em>font [<span class="roman"><i>zoom</i></span>]</em><a href='#index-_002efzoom' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-fzoom"></span>
+</dd><dt id="index-_005cn_005b_002efzoom_005d"><span class="category">Register: </span><span><strong><tt>\n[.fzoom]</tt></strong><a href='#index-_005cn_005b_002efzoom_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002efzoom-1"></span>
+<span id="index-magnification_002c-font_002c-request-_0028fzoom_0029"></span>
+<span id="index-font-magnification-request_0028fzoom_0029"></span>
+<span id="index-zoom-factor-of-a-font-_0028fzoom_0029"></span>
+<span id="index-factor_002c-zoom_002c-of-a-font-_0028fzoom_0029"></span>
+<span id="index-font_002c-zoom-factor-_0028fzoom_0029"></span>
+<span id="index-optical-size-of-a-font_002c-setting-the-_0028fzoom_0029"></span>
+<span id="index-font_002c-optical-size_002c-setting-_0028fzoom_0029"></span>
+<span id="index-size_002c-optical_002c-of-a-font_002c-setting-_0028fzoom_0029"></span>
+<p>Set magnification of
+<var>font</var>
+to factor
+<var>zoom</var>,
+a multiplier in thousandths applied to the type size.
+<var>zoom</var>
+must be non-negative.
+<code>fzoom</code>
+applies to glyphs when they are formatted,
+altering a font&rsquo;s apparent size in relation to others.
+If
+<var>zoom</var>
+is missing or equal to zero or 1000,
+<var>font</var>
+is not magnified.
+<var>font</var>
+must be a resolved font name,
+not an abstract style or a mounting position.
+</p>
+<p>Font magnification is transparent to some aspects of GNU <code>troff</code>.
+A change of the zoom factor affects scaling of glyph sizes, inter-word
+and inter-sentence spaces, and kerning adjustments on the output device,
+but <em>not</em> vertical spacing.  It is not reflected in registers that
+report the requested or current type size, or the minimum inter-word and
+supplemental inter-sentence space sizes.  It <em>is</em> reflected in
+measurements of formatted output: the horizontal drawing position
+register <code>hp</code>, interpolation of the <code>\w</code> escape sequence, and
+the registers updated by that escape sequence or the formatting of a
+glyph in the environment.<a id="DOCF175" href="groff.html_fot.html#FOOT175"><sup>175</sup></a>
+</p>
+<p><code>fzoom</code> can harmonize the apparent cap-heights of fonts from
+different families when formatted on the same baseline at the same type
+size.
+</p>
+<div class="example">
+<pre class="example">.fzoom HR 900
+.fzoom CR 1150
+.fzoom PR 950
+Times, \F[H]Helvetica\F[], \F[C]Courier\F[],
+and \F[P]Palatino\F[].
+.sp
+M\F[H]M\F[C]M\F[P]M
+</pre></div>
+
+<p>The zoom factor of the currently selected font
+is available in the read-only register
+&lsquo;<samp>.fzoom</samp>&rsquo;.
+It interpolates zero if there is no magnification.
+</p></dd></dl>
+
+
+</div>
+<hr>
+<div class="header">
+<p>
+Next: <a href="Font-Families.html">Font Families</a>, Up: <a href="Using-Fonts.html">Using Fonts</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

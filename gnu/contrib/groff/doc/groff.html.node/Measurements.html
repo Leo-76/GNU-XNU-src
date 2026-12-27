@@ -1,0 +1,249 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>Measurements (The GNU troff Manual)</title>
+
+<meta name="description" content="Measurements (The GNU troff Manual)">
+<meta name="keywords" content="Measurements (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="GNU-troff-Reference.html" rel="up" title="GNU troff Reference">
+<link href="Numeric-Expressions.html" rel="next" title="Numeric Expressions">
+<link href="Page-Geometry.html" rel="prev" title="Page Geometry">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="section" id="Measurements">
+<div class="header">
+<p>
+Next: <a href="Numeric-Expressions.html" accesskey="n" rel="next">Numeric Expressions</a>, Previous: <a href="Page-Geometry.html" accesskey="p" rel="prev">Page Geometry</a>, Up: <a href="GNU-troff-Reference.html" accesskey="u" rel="up">GNU <code>troff</code> Reference</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Measurements-1"></span><h3 class="section">5.3 Measurements</h3>
+<span id="index-measurements"></span>
+<span id="index-scaling-indicator"></span>
+<span id="index-indicator_002c-scaling"></span>
+
+<span id="index-units-of-measurement"></span>
+<p>A <code>roff</code> document sometimes
+requires the input of numeric parameters to specify measurements.
+Express them as integers
+or decimal fractions
+with an optional scaling unit suffixed.
+A
+<em>scaling unit</em>
+is a letter
+that immediately follows the magnitude of a measurement.
+Digits after the decimal point are optional.
+Examples of measurements include
+&lsquo;<samp>10.5p</samp>&rsquo;,
+&lsquo;<samp>11i</samp>&rsquo;,
+&lsquo;<samp>.5f</samp>&rsquo;,
+and &lsquo;<samp>3.c</samp>&rsquo;.
+</p>
+<span id="index-basic-units_002c-conversion-to"></span>
+<span id="index-units_002c-basic_002c-conversion-to"></span>
+<span id="index-conversion-to-basic-units"></span>
+<p>The formatter scales measurements by the specified scaling unit,
+storing them internally
+(with any fractional part discarded)
+in basic units.
+<span id="index-device-resolution_002c-obtaining-in-the-formatter"></span>
+<span id="index-resolution_002c-device_002c-obtaining-in-the-formatter"></span>
+The device resolution can therefore be obtained
+by storing a value of
+&lsquo;<samp>1i</samp>&rsquo;
+to a register,
+then reading the register.
+</p>
+<dl compact="compact">
+<dd><span id="index-basic-scaling-unit-_0028u_0029"></span>
+<span id="index-u-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-u"></span>
+<span id="index-scaling-unit-u"></span>
+</dd>
+<dt><span><code>u</code></span></dt>
+<dd><p>Basic unit;
+it is at least as small as any other unit.
+</p>
+</dd>
+<dt id='index-inch-scaling-unit-_0028i_0029'><span><code>i</code><a href='#index-inch-scaling-unit-_0028i_0029' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-i-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-i"></span>
+<span id="index-scaling-unit-i"></span>
+<p>Inch; defined as 2.54&nbsp;centimeters.
+</p>
+</dd>
+<dt id='index-centimeter-scaling-unit-_0028c_0029'><span><code>c</code><a href='#index-centimeter-scaling-unit-_0028c_0029' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-c-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-c"></span>
+<span id="index-scaling-unit-c"></span>
+<p>Centimeter; a centimeter is about 0.3937&nbsp;inches.
+</p>
+</dd>
+<dt id='index-point-scaling-unit-_0028p_0029'><span><code>p</code><a href='#index-point-scaling-unit-_0028p_0029' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-p-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-p"></span>
+<span id="index-scaling-unit-p"></span>
+<p>Point; a typesetter&rsquo;s unit used for measuring type size.
+There are 72&nbsp;points to an inch.
+</p>
+</dd>
+<dt id='index-pica-scaling-unit-_0028P_0029'><span><code>P</code><a href='#index-pica-scaling-unit-_0028P_0029' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-P-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-P"></span>
+<span id="index-scaling-unit-P"></span>
+<p>Pica; another typesetter&rsquo;s unit.  There are 6&nbsp;picas to an inch and
+12&nbsp;points to a pica.
+</p>
+</dd>
+<dt id='index-scaled-point-scaling-unit-_0028s_0029'><span><code>s</code><a href='#index-scaled-point-scaling-unit-_0028s_0029' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-point_002c-scaled_002c-scaling-unit-_0028s_0029"></span>
+<span id="index-s-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-s"></span>
+<span id="index-scaling-unit-s"></span>
+<p>Scaled point; see <a href="Using-Fractional-Type-Sizes.html">Using Fractional Type Sizes</a>.
+</p>
+</dd>
+<dt id='index-typographical-point-scaling-unit-_0028z_0029'><span><code>z</code><a href='#index-typographical-point-scaling-unit-_0028z_0029' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-point_002c-typographical_002c-scaling-unit-_0028z_0029"></span>
+<span id="index-z-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-z"></span>
+<span id="index-scaling-unit-z"></span>
+<p>Typographical point;
+like
+<code>p</code>,
+but used only with type sizes,
+to overcome a limitation of AT&amp;T
+<code>troff</code>; see <a href="Using-Fractional-Type-Sizes.html">Using Fractional Type Sizes</a>.
+</p>
+</dd>
+<dt><span><code>f</code></span></dt>
+<dd><p>GNU <code>troff</code> defines this unit to scale decimal fractions in the
+interval [0, 1] to 16-bit unsigned integers.  It multiplies a quantity
+by 65,536.  See <a href="Colors.html">Colors</a>, for usage.
+</p></dd>
+</dl>
+
+<p>The magnitudes of other scaling units depend on the text formatting
+parameters in effect.  These are useful when specifying measurements
+that need to scale with the typeface or vertical spacing.
+</p>
+<dl compact="compact">
+<dt id='index-em-scaling-unit-_0028m_0029'><span><code>m</code><a href='#index-em-scaling-unit-_0028m_0029' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-m-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-m"></span>
+<span id="index-scaling-unit-m"></span>
+<p>Em;
+an em is equal to the current type size in points.
+It is named thus
+because it is approximately the width of the letter&nbsp;&lsquo;<samp>M</samp>&rsquo;.
+</p>
+</dd>
+<dt id='index-en-scaling-unit-_0028n_0029'><span><code>n</code><a href='#index-en-scaling-unit-_0028n_0029' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-n-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-n"></span>
+<span id="index-scaling-unit-n"></span>
+<p>En;
+on typesetters,
+an en is one-half em,
+but on terminals an en equals an em,
+because such devices align all text to a grid of character cells.
+</p>
+</dd>
+<dt id='index-vertical-space-unit-_0028v_0029'><span><code>v</code><a href='#index-vertical-space-unit-_0028v_0029' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-space_002c-vertical_002c-unit-_0028v_0029"></span>
+<span id="index-vee-scaling-unit-_0028v_0029"></span>
+<span id="index-v-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-v"></span>
+<span id="index-scaling-unit-v"></span>
+<p>Vee; recall <a href="Page-Geometry.html">Page Geometry</a>.
+</p>
+</dd>
+<dt id='index-M-scaling-unit'><span><code>M</code><a href='#index-M-scaling-unit' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-unit_002c-scaling_002c-M"></span>
+<span id="index-scaling-unit-M"></span>
+<p>Hundredth of an em.
+</p></dd>
+</dl>
+
+
+
+<ul class="section-toc">
+<li><a href="Motion-Quanta.html" accesskey="1">Motion Quanta</a></li>
+<li><a href="Default-Units.html" accesskey="2">Default Units</a></li>
+</ul>
+</div>
+<hr>
+<div class="header">
+<p>
+Next: <a href="Numeric-Expressions.html">Numeric Expressions</a>, Previous: <a href="Page-Geometry.html">Page Geometry</a>, Up: <a href="GNU-troff-Reference.html">GNU <code>troff</code> Reference</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

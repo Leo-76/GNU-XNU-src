@@ -1,0 +1,256 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>Parameters (The GNU troff Manual)</title>
+
+<meta name="description" content="Parameters (The GNU troff Manual)">
+<meta name="keywords" content="Parameters (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="Writing-Macros.html" rel="up" title="Writing Macros">
+<link href="Copy-Mode.html" rel="next" title="Copy Mode">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="subsection" id="Parameters">
+<div class="header">
+<p>
+Next: <a href="Copy-Mode.html" accesskey="n" rel="next">Copy Mode</a>, Up: <a href="Writing-Macros.html" accesskey="u" rel="up">Writing Macros</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Parameters-1"></span><h4 class="subsection">5.24.1 Parameters</h4>
+<span id="index-parameters"></span>
+
+<p>Macro calls and string interpolations optionally accept a list of
+arguments; recall <a href="Calling-Macros.html">Calling Macros</a>.  At the time such an
+interpolation takes place, these <em>parameters</em> can be examined using
+a register and a variety of escape sequences starting with &lsquo;<samp>\$</samp>&rsquo;.
+All such escape sequences are interpreted even in copy mode, a fact we
+shall motivate and explain below (see <a href="Copy-Mode.html">Copy Mode</a>).
+</p>
+<dl class="def">
+<dt id="index-_005cn_005b_002e_0024_005d"><span class="category">Register: </span><span><strong><tt>\n[.$]</tt></strong><a href='#index-_005cn_005b_002e_0024_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002e_0024"></span>
+<span id="index-parameter-count-register-_0028_002e_0024_0029"></span>
+<p>The read-only register
+<code>.$</code>
+makes the count of a macro or interpolation&rsquo;s parameters
+available to its definition.
+The
+<code>shift</code>
+request dequeues parameters,
+and thus updates
+<code>.$</code>&rsquo;s
+value.
+</p></dd></dl>
+
+<p>Any individual parameter can be accessed by its position in the list of
+arguments to the macro call, numbered from left to right starting at 1,
+with one of the following escape sequences.
+</p>
+<dl class="def">
+<dt id="index-_005c_0024n"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\$</tt><span class="roman"><i>n</i></span><tt></tt></strong><a href='#index-_005c_0024n' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005c_0024"></span>
+</dd><dt id="index-_005c_0024_0028nn"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\$(</tt><span class="roman"><i>nn</i></span><tt></tt></strong><a href='#index-_005c_0024_0028nn' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005c_0024_005bnnn_005d"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\$[</tt><span class="roman"><i>nnn</i></span><tt>]</tt></strong><a href='#index-_005c_0024_005bnnn_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><p>Interpolate the <var>n</var>th, <var>nn</var>th, or <var>nnn</var>th parameter.  The
+first form expects only a single digit (1&le;<var>n</var>&le;9)), the
+second two digits (01&le;<var>nn</var>&le;99)), and the third any
+positive integer <var>nnn</var>.  Macros and strings accept an unlimited
+number of parameters.
+<span id="index-_005c_0024_002c-interpretation-in-copy-mode"></span>
+The formatter interprets
+<code>\$</code>
+even in copy mode.<a id="DOCF265" href="groff.html_fot.html#FOOT265"><sup>265</sup></a>
+</p></dd></dl>
+
+<dl class="def">
+<dt id="index-_002eshift"><span class="category">Request: </span><span><strong><tt>.shift</tt></strong> <em>[<span class="roman"><i>n</i></span>]</em><a href='#index-_002eshift' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-shift"></span>
+<p>Shift macro or string parameters
+<var>n</var>
+places
+(by&nbsp;1 if
+<var>n</var>
+omitted):
+argument&nbsp;<var>i</var>
+becomes argument
+<var>i</var>-<var>n</var>;
+arguments 1
+to&nbsp;<var>n</var>
+become unavailable.
+The register
+<code>.$</code>
+adjusts its value accordingly.
+Shifting by a non-positive amount,
+or outside of a macro or string definition,
+performs no operation.
+</p></dd></dl>
+
+<span id="index-copy-mode_002c-and-macro-parameters"></span>
+<span id="index-mode_002c-copy_002c-and-macro-parameters"></span>
+<span id="index-macro_002c-parameters-_0028_005c_0024_0029"></span>
+<span id="index-parameters_002c-macro-_0028_005c_0024_0029"></span>
+<p>In practice, parameter interpolations are usually seen prefixed with an
+extra escape character.  This is because the <code>\$</code> family of escape
+sequences is interpreted even in copy mode.<a id="DOCF266" href="groff.html_fot.html#FOOT266"><sup>266</sup></a>
+</p>
+<dl class="def">
+<dt id="index-_005c_0024_002a-1"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\$*</tt><span class="roman"><i></i></span><tt></tt></strong><a href='#index-_005c_0024_002a-1' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005c_0024_002a"></span>
+</dd><dt id="index-_005c_0024_0040-1"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\$@</tt><span class="roman"><i></i></span><tt></tt></strong><a href='#index-_005c_0024_0040-1' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005c_0024_0040"></span>
+</dd><dt id="index-_005c_0024_005e-1"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\$^</tt><span class="roman"><i></i></span><tt></tt></strong><a href='#index-_005c_0024_005e-1' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005c_0024_005e"></span>
+<p>In some cases it is convenient to interpolate all of the parameters at
+once (to pass them to a request, for instance).  The <code>\$*</code> escape
+catenates the parameters, separating them with spaces.  <code>\$@</code> is
+similar, surrounding each parameter with double quotes and separating
+them with spaces.  If not in compatibility mode, the interpolation depth
+of double quotes is preserved (see <a href="Calling-Macros.html">Calling Macros</a>).  <code>\$^</code>
+interpolates all parameters as if they were arguments to the <code>ds</code>
+request.
+</p>
+<div class="example">
+<pre class="example">.de foo
+. tm $1='\\$1'
+. tm $2='\\$2'
+. tm $*='\\$*'
+. tm $@='\\$@'
+. tm $^='\\$^'
+..
+.foo &quot; This is a &quot;test&quot;
+    error&rarr; $1=' This is a '
+    error&rarr; $2='test&quot;'
+    error&rarr; $*=' This is a  test&quot;'
+    error&rarr; $@='&quot; This is a &quot; &quot;test&quot;&quot;'
+    error&rarr; $^='&quot; This is a &quot;test&quot;'
+</pre></div>
+
+<p><code>\$*</code> is useful when writing a macro that doesn&rsquo;t need to
+distinguish its arguments, or even to not interpret them; examples
+include macros that produce diagnostic messages by wrapping the
+<code>tm</code> or <code>ab</code> requests.  Use <code>\$@</code> when writing a macro
+that may need to shift its parameters and/or wrap a macro or request
+that finds the count significant.  If in doubt, prefer <code>\$@</code> to
+<code>\$*</code>.  An application of <code>\$^</code> is seen in <samp>trace.tmac</samp>,
+which redefines some requests and macros for debugging purposes.
+</p></dd></dl>
+
+<dl class="def">
+<dt id="index-_005c_00240-1"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\$0</tt><span class="roman"><i></i></span><tt></tt></strong><a href='#index-_005c_00240-1' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005c_00240"></span>
+<span id="index-macro-name-register-_0028_005c_00240_0029"></span>
+<span id="index-als-request_002c-and-_005c_00240"></span>
+<p>Interpolate the name by which the macro being interpreted was called.
+The
+<code>als</code>
+request can cause a macro to have more than one name.
+Applying string interpolation to a macro
+does not change this name.<a id="DOCF267" href="groff.html_fot.html#FOOT267"><sup>267</sup></a>
+</p>
+<div class="example">
+<pre class="example">.de foo
+.  tm \\$0
+..
+.als bar foo
+.
+.de aaa
+.  foo
+..
+.de bbb
+.  bar
+..
+.de ccc
+\\*[foo]\\
+..
+.de ddd
+\\*[bar]\\
+..
+.
+.aaa
+    error&rarr; foo
+.bbb
+    error&rarr; bar
+.ccc
+    error&rarr; ccc
+.ddd
+    error&rarr; ddd
+</pre></div>
+</dd></dl>
+
+
+</div>
+<hr>
+<div class="header">
+<p>
+Next: <a href="Copy-Mode.html">Copy Mode</a>, Up: <a href="Writing-Macros.html">Writing Macros</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>Colors (The GNU troff Manual)</title>
+
+<meta name="description" content="Colors (The GNU troff Manual)">
+<meta name="keywords" content="Colors (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="GNU-troff-Reference.html" rel="up" title="GNU troff Reference">
+<link href="Strings.html" rel="next" title="Strings">
+<link href="Manipulating-Type-Size-and-Vertical-Spacing.html" rel="prev" title="Manipulating Type Size and Vertical Spacing">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="section" id="Colors">
+<div class="header">
+<p>
+Next: <a href="Strings.html" accesskey="n" rel="next">Strings</a>, Previous: <a href="Manipulating-Type-Size-and-Vertical-Spacing.html" accesskey="p" rel="prev">Manipulating Type Size and Vertical Spacing</a>, Up: <a href="GNU-troff-Reference.html" accesskey="u" rel="up">GNU <code>troff</code> Reference</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Colors-1"></span><h3 class="section">5.21 Colors</h3>
+<span id="index-colors"></span>
+
+<span id="index-stroke-color"></span>
+<span id="index-color_002c-stroke"></span>
+<span id="index-fill-color"></span>
+<span id="index-color_002c-fill"></span>
+<p>GNU
+<code>troff</code> supports color output with a variety of color spaces
+and up to 16 bits per channel.
+Some devices,
+particularly terminals,
+may be more limited.
+When color support is enabled,
+two colors are current at any given time:
+the
+<em>stroke color</em>,
+with which glyphs,
+rules (lines),
+and geometric figures are drawn,
+and the
+<em>fill color</em>,
+which paints the interior of filled geometric figure.
+</p>
+<dl class="def">
+<dt id="index-_002ecolor"><span class="category">Request: </span><span><strong><tt>.color</tt></strong> <em>[<span class="roman"><i>b</i></span>]</em><a href='#index-_002ecolor' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-color"></span>
+</dd><dt id="index-_005cn_005b_002ecolor_005d"><span class="category">Register: </span><span><strong><tt>\n[.color]</tt></strong><a href='#index-_005cn_005b_002ecolor_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002ecolor-1"></span>
+<p>Enable or disable output of color-related device-independent output
+commands per Boolean expression <var>b</var>.  It is enabled by default, and
+if <var>b</var> is omitted.
+</p>
+<p>The read-only register <code>.color</code> interpolates&nbsp;1 if color
+support is enabled, 0&nbsp;otherwise.
+</p>
+<p>Color can also be disabled with the <samp>-c</samp> command-line option.
+</p></dd></dl>
+
+<dl class="def">
+<dt id="index-_002edefcolor"><span class="category">Request: </span><span><strong><tt>.defcolor</tt></strong> <em>ident scheme color-component &hellip;</em><a href='#index-_002edefcolor' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-defcolor"></span>
+<p>Define a color named <var>ident</var>.  <var>scheme</var> selects a color space
+and determines the quantity of required <var>color-component</var>s; it must
+be one of &lsquo;<samp>rgb</samp>&rsquo; (three components), &lsquo;<samp>cmy</samp>&rsquo; (three), &lsquo;<samp>cmyk</samp>&rsquo;
+(four), or &lsquo;<samp>gray</samp>&rsquo; (one).  &lsquo;<samp>grey</samp>&rsquo; is accepted as a synonym of
+&lsquo;<samp>gray</samp>&rsquo;.  The color components can be encoded as a single
+hexadecimal value starting with &lsquo;<samp>#</samp>&rsquo; or &lsquo;<samp>##</samp>&rsquo;.  The former
+indicates that each component is in the range 0&ndash;255 (0&ndash;FF), the latter
+the range 0&ndash;65,535 (0&ndash;FFFF).
+</p>
+<div class="example">
+<pre class="example">.defcolor half gray #7f
+.defcolor pink rgb #FFC0CB
+.defcolor magenta rgb  ##ffff0000ffff
+</pre></div>
+
+<span id="index-f-scaling-unit"></span>
+<span id="index-unit_002c-scaling_002c-f"></span>
+<span id="index-scaling-unit-f"></span>
+<p>Alternatively, each color component can be specified as a decimal
+fraction in the range 0&ndash;1, interpreted using a default scaling
+unit of&nbsp;<code>f</code>, which multiplies its value by 65,536 (but
+clamps it at 65,535).
+</p>
+<div class="example">
+<pre class="example">.defcolor gray50 rgb 0.5 0.5 0.5
+.defcolor darkgreen rgb 0.1f 0.5f 0.2f
+</pre></div>
+
+<p>Obtain a report of colors defined by
+<code>defcolor</code>
+on the standard error stream with the
+<code>pcolor</code>
+request.<a id="DOCF228" href="groff.html_fot.html#FOOT228"><sup>228</sup></a>
+</p></dd></dl>
+
+<span id="index-default-color"></span>
+<span id="index-color_002c-default"></span>
+<p>Each output device has a color named &lsquo;<samp>default</samp>&rsquo;, which cannot be
+redefined.  A device&rsquo;s default stroke and fill colors are not
+necessarily the same.  For the <code>dvi</code>, <code>html</code>, <code>pdf</code>,
+<code>ps</code>, and <code>xhtml</code> output devices, GNU <code>troff</code>
+automatically loads a macro file defining many color names at startup.
+By the same mechanism, the devices supported by <code>grotty</code> recognize
+the eight standard ISO&nbsp;6429<!-- /@w -->/ECMA-48 color names.<a id="DOCF229" href="groff.html_fot.html#FOOT229"><sup>229</sup></a>
+</p>
+<dl class="def">
+<dt id="index-_002egcolor"><span class="category">Request: </span><span><strong><tt>.gcolor</tt></strong> <em>[<span class="roman"><i>col</i></span>]</em><a href='#index-_002egcolor' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-gcolor"></span>
+</dd><dt id="index-_005cmc"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\m</tt><span class="roman"><i>c</i></span><tt></tt></strong><a href='#index-_005cmc' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005cm"></span>
+</dd><dt id="index-_005cm_0028co"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\m(</tt><span class="roman"><i>co</i></span><tt></tt></strong><a href='#index-_005cm_0028co' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cm_005bcol_005d"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\m[</tt><span class="roman"><i>col</i></span><tt>]</tt></strong><a href='#index-_005cm_005bcol_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cn_005b_002em_005d"><span class="category">Register: </span><span><strong><tt>\n[.m]</tt></strong><a href='#index-_005cn_005b_002em_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002em"></span>
+<p>Select
+<var>col</var>
+as the stroke color for glyphs,
+rules,
+and objects drawn with
+<code>\D'&hellip;'</code>
+escape sequences.
+The escape sequence
+<code>\M[]</code>
+restores the previous stroke color,
+or the default if there is none,
+as does a
+<code>gcolor</code>
+request without an argument.
+</p>
+<div class="example">
+<pre class="example">.gcolor red
+The next words
+.gcolor
+\m[red]are in red\m[]
+and these words are in the previous color.
+</pre></div>
+
+<span id="index-stroke-color-name-register-_0028_002em_0029"></span>
+<span id="index-name_002c-stroke-color_002c-register-_0028_002em_0029"></span>
+<span id="index-color-name_002c-stroke_002c-register-_0028_002em_0029"></span>
+<p>The stroke color selection
+is available in the read-only string-valued register
+&lsquo;<samp>.m</samp>&rsquo;.
+The default stroke color is named &lsquo;<samp>default</samp>&rsquo;.
+</p>
+<span id="index-_005cm-escape-sequence_002c-untokenized-on-input"></span>
+<span id="index-untokenized-escape-sequence_002c-_005cm"></span>
+<p>GNU
+<code>troff</code> does not tokenize
+<code>\m</code>
+when reading it;
+the escape sequence
+updates the environment.<a id="DOCF230" href="groff.html_fot.html#FOOT230"><sup>230</sup></a>
+It thus can be used in requests that expect a single-character argument.
+We can assign a stroke color to a margin character
+as follows.<a id="DOCF231" href="groff.html_fot.html#FOOT231"><sup>231</sup></a>
+</p>
+<div class="example">
+<pre class="example">.mc \m[red]x\m[]
+</pre></div>
+</dd></dl>
+
+<dl class="def">
+<dt id="index-_002efcolor"><span class="category">Request: </span><span><strong><tt>.fcolor</tt></strong> <em>[<span class="roman"><i>col</i></span>]</em><a href='#index-_002efcolor' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-fcolor"></span>
+</dd><dt id="index-_005cMc"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\M</tt><span class="roman"><i>c</i></span><tt></tt></strong><a href='#index-_005cMc' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_005cM"></span>
+</dd><dt id="index-_005cM_0028co"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\M(</tt><span class="roman"><i>co</i></span><tt></tt></strong><a href='#index-_005cM_0028co' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cM_005bcol_005d"><span class="category">Escape&nbsp;sequence: </span><span><strong><tt>\M[</tt><span class="roman"><i>col</i></span><tt>]</tt></strong><a href='#index-_005cM_005bcol_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cn_005b_002eM_005d"><span class="category">Register: </span><span><strong><tt>\n[.M]</tt></strong><a href='#index-_005cn_005b_002eM_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002eM"></span>
+<p>Select
+<var>col</var>
+as the fill color for objects drawn with
+<code>\D'&hellip;'</code>
+escape sequences.
+The escape sequence
+<code>\M[]</code>
+restores the previous fill color,
+or the default if there is none,
+as does an
+<code>fcolor</code>
+request without an argument.
+</p>
+<p>Create an ellipse with a red interior as follows.
+</p>
+<div class="example">
+<pre class="example">\M[red]\h'0.5i'\D'E 2i 1i'\M[]
+</pre></div>
+
+<span id="index-background-color-name-register-_0028_002eM_0029"></span>
+<span id="index-name_002c-background-color_002c-register-_0028_002eM_0029"></span>
+<span id="index-color-name_002c-background_002c-register-_0028_002eM_0029"></span>
+<span id="index-fill-color-name-register-_0028_002eM_0029"></span>
+<span id="index-name_002c-fill-color_002c-register-_0028_002eM_0029"></span>
+<span id="index-color-name_002c-fill_002c-register-_0028_002eM_0029"></span>
+<p>The current environment&rsquo;s fill color selection
+is available in the read-only string-valued register
+&lsquo;<samp>.M</samp>&rsquo;.<a id="DOCF232" href="groff.html_fot.html#FOOT232"><sup>232</sup></a>
+The default fill color is named
+&lsquo;<samp>default</samp>&rsquo;.
+</p></dd></dl>
+
+<span id="index-_005cM-escape-sequence_002c-untokenized-on-input"></span>
+<span id="index-untokenized-escape-sequence_002c-_005cM"></span>
+<p>GNU
+<code>troff</code> does not tokenize
+<code>\M</code>
+when reading it;
+the escape sequence
+updates the environment.<a id="DOCF233" href="groff.html_fot.html#FOOT233"><sup>233</sup></a>
+It thus can be used in requests that expect a single-character argument.
+We can assign a fill color to a margin character
+as follows;<a id="DOCF234" href="groff.html_fot.html#FOOT234"><sup>234</sup></a>
+<code>grotty</code>
+interprets the fill color as a character cell background color.
+</p>
+<div class="example">
+<pre class="example">.mc \m[black]\M[green]x\M[]\m[]
+</pre></div>
+
+
+
+</div>
+<hr>
+<div class="header">
+<p>
+Next: <a href="Strings.html">Strings</a>, Previous: <a href="Manipulating-Type-Size-and-Vertical-Spacing.html">Manipulating Type Size and Vertical Spacing</a>, Up: <a href="GNU-troff-Reference.html">GNU <code>troff</code> Reference</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

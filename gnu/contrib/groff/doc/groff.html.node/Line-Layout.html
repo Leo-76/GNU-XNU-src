@@ -1,0 +1,381 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>Line Layout (The GNU troff Manual)</title>
+
+<meta name="description" content="Line Layout (The GNU troff Manual)">
+<meta name="keywords" content="Line Layout (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="GNU-troff-Reference.html" rel="up" title="GNU troff Reference">
+<link href="Line-Continuation.html" rel="next" title="Line Continuation">
+<link href="troff-and-nroff-Modes.html" rel="prev" title="troff and nroff Modes">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="section" id="Line-Layout">
+<div class="header">
+<p>
+Next: <a href="Line-Continuation.html" accesskey="n" rel="next">Line Continuation</a>, Previous: <a href="troff-and-nroff-Modes.html" accesskey="p" rel="prev"><code>troff</code> and <code>nroff</code> Modes</a>, Up: <a href="GNU-troff-Reference.html" accesskey="u" rel="up">GNU <code>troff</code> Reference</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Line-Layout-1"></span><h3 class="section">5.15 Line Layout</h3>
+<span id="index-line-layout"></span>
+<span id="index-layout_002c-line"></span>
+
+<span id="index-dimensions_002c-line"></span>
+<span id="index-line-dimensions"></span>
+<p>The following diagram shows the dimensions
+that the formatter uses to arrange a line of output on the page.
+Each dimension is labelled
+with the name of the request that configures it.
+</p>
+<div align="center"><img src="line-layout.png" alt="line layout diagram">
+</div>
+<p>The dimensions are defined as follows.
+</p>
+<table>
+<tr><td width="5%"><code>po</code>
+<span id="index-page-offset-_0028po_0029"></span>
+<span id="index-offset_002c-page-_0028po_0029"></span></td><td width="95%">The <em>page offset</em> is the leftmost position of running text.</td></tr>
+<tr><td width="5%"><code>in</code>
+<span id="index-indentation-_0028in_0029"></span>
+<span id="index-line-indentation-_0028in_0029"></span></td><td width="95%"><em>Indentation</em> is the distance from the page offset at which text is
+set.</td></tr>
+<tr><td width="5%"><code>ll</code>
+<span id="index-line-length-_0028ll_0029"></span>
+<span id="index-length-of-line-_0028ll_0029"></span></td><td width="95%"><em>Line length</em> is the maximum extent of unindented running text.</td></tr>
+</table>
+
+<span id="index-left-margin-_0028po_0029"></span>
+<span id="index-margin_002c-left-_0028po_0029"></span>
+<span id="index-margin_002c-right"></span>
+<span id="index-right-margin"></span>
+<p>The page offset can be thought of as the &ldquo;left margin&rdquo;.  The right
+margin is not explicitly configured; the combination of page offset and
+line length provides the information necessary to derive it.
+</p>
+<div class="example">
+<pre class="example">.ll 3i
+This is text without indentation.
+The line length has been set to 3\~inches.
+.in +.5i
+.ll -.5i
+Now the left and right margins are both increased.
+.in
+.ll
+Calling .in and .ll without parameters restores
+the previous values.
+</pre></div>
+
+<div class="example">
+<pre class="example">    &rArr; This  is text without indenta-
+    &rArr; tion.   The  line  length  has
+    &rArr; been set to 3 inches.
+    &rArr;      Now   the  left  and
+    &rArr;      right  margins   are
+    &rArr;      both increased.
+    &rArr; Calling  .in  and  .ll without
+    &rArr; parameters restores the previ-
+    &rArr; ous values.
+</pre></div>
+
+<p>Requests exist to place line numbers and margin characters within the
+page margins.<a id="DOCF154" href="groff.html_fot.html#FOOT154"><sup>154</sup></a>
+</p>
+<dl class="def">
+<dt id="index-_002epo"><span class="category">Request: </span><span><strong><tt>.po</tt></strong> <em>[<span class="roman"><i>offset</i></span>]</em><a href='#index-_002epo' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-po"></span>
+</dd><dt id="index-_002epo-1"><span class="category">Request: </span><span><strong><tt>.po</tt></strong> <em><tt>+</tt><span class="roman"><i>offset</i></span></em><a href='#index-_002epo-1' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_002epo-2"><span class="category">Request: </span><span><strong><tt>.po</tt></strong> <em><tt>-</tt><span class="roman"><i>offset</i></span></em><a href='#index-_002epo-2' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cn_005b_002eo_005d"><span class="category">Register: </span><span><strong><tt>\n[.o]</tt></strong><a href='#index-_005cn_005b_002eo_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002eo"></span>
+<span id="index-tty_002etmac-1"></span>
+<p>The
+<code>po</code>
+request sets the page offset to
+<var>offset</var>;
+if
+<var>offset</var>
+is signed,
+it adjusts the page offset by its value.
+The default scaling unit is
+&lsquo;<samp>m</samp>&rsquo;.
+The default offset is
+1i
+on typesetters and zero on terminals.
+If
+<var>offset</var>
+is omitted,
+the formatter resets the page offset
+to that before the previous invocation of
+<code>po</code>,
+and zero if there is none.
+Read-only register
+&lsquo;<samp>.o</samp>&rsquo;
+interpolates the page offset.
+</p>
+<span id="index-CSTR-_002354-errata-2"></span>
+<span id="index-CSTR-_002354-erratum_002c-po-request"></span>
+<p>This request is incorrectly documented in the <acronym>AT&amp;T</acronym>
+<code>troff</code> manual as using a default scaling unit of
+&lsquo;<samp>v</samp>&rsquo;.
+</p>
+<div class="example">
+<pre class="example">.po 3i
+\n[.o]
+    &rArr; 720
+.po -1i
+\n[.o]
+    &rArr; 480
+.po
+\n[.o]
+    &rArr; 720
+</pre></div>
+</dd></dl>
+
+<dl class="def">
+<dt id="index-_002ein"><span class="category">Request: </span><span><strong><tt>.in</tt></strong> <em>[<span class="roman"><i>indent</i></span>]</em><a href='#index-_002ein' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-in"></span>
+</dd><dt id="index-_002ein-1"><span class="category">Request: </span><span><strong><tt>.in</tt></strong> <em><tt>+</tt><span class="roman"><i>indent</i></span></em><a href='#index-_002ein-1' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_002ein-2"><span class="category">Request: </span><span><strong><tt>.in</tt></strong> <em><tt>-</tt><span class="roman"><i>indent</i></span></em><a href='#index-_002ein-2' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cn_005b_002ei_005d"><span class="category">Register: </span><span><strong><tt>\n[.i]</tt></strong><a href='#index-_005cn_005b_002ei_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002ei"></span>
+<p>Set indentation to
+<var>indent</var>;
+if
+<var>indent</var>
+is signed,
+adjust the indentation by its value.
+The default scaling unit is
+&lsquo;<samp>m</samp>&rsquo;.
+Initially,
+there is no indentation.
+This request causes a break.
+The indentation amount is associated
+with the environment.<a id="DOCF155" href="groff.html_fot.html#FOOT155"><sup>155</sup></a>
+</p>
+<p>If
+<var>indent</var>
+is omitted,
+the formatter resets the indentation
+to that before the previous invocation of
+<code>in</code>,
+and zero if there is none.
+If
+<var>indent</var>
+is negative,
+the formatter sets the indentation
+(and temporary indentation;
+see below)
+to zero.<a id="DOCF156" href="groff.html_fot.html#FOOT156"><sup>156</sup></a>
+</p>
+<p>The formatter delays the effect of
+<code>in</code>
+until it has emitted any partially collected line.
+In other words,
+<code>in</code>
+does not change a pending output line&rsquo;s indentation.
+</p>
+<p>The read-only register
+&lsquo;<samp>.i</samp>&rsquo;
+interpolates the indentation amount,
+ignoring temporary indentation
+(see below).
+</p></dd></dl>
+
+<span id="index-temporary-indentation"></span>
+<span id="index-indentation_002c-temporary"></span>
+<dl class="def">
+<dt id="index-_002eti"><span class="category">Request: </span><span><strong><tt>.ti</tt></strong> <em>[<span class="roman"><i>amount</i></span>]</em><a href='#index-_002eti' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-ti"></span>
+</dd><dt id="index-_002eti-1"><span class="category">Request: </span><span><strong><tt>.ti</tt></strong> <em><tt>+</tt><span class="roman"><i>amount</i></span></em><a href='#index-_002eti-1' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_002eti-2"><span class="category">Request: </span><span><strong><tt>.ti</tt></strong> <em><tt>-</tt><span class="roman"><i>amount</i></span></em><a href='#index-_002eti-2' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cn_005b_002ein_005d"><span class="category">Register: </span><span><strong><tt>\n[.in]</tt></strong><a href='#index-_005cn_005b_002ein_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002ein-3"></span>
+<p>Temporarily indent the next output line by
+<var>amount</var>;
+if
+<var>amount</var>
+is signed,
+apply it as an offset to the indentation configured by the
+<code>in</code>
+request.
+The default scaling unit is
+&lsquo;<samp>m</samp>&rsquo;.
+This request causes a break.
+The effect of
+<code>ti</code>
+is delayed until a partially collected line
+(if it exists)
+is output.
+In other words,
+it does not change a pending output line&rsquo;s indentation.
+The read-only register
+<code>.in</code>
+reports the total indentation that applies to the pending output line.
+The temporary indentation is associated
+with the environment.<a id="DOCF157" href="groff.html_fot.html#FOOT157"><sup>157</sup></a>
+</p>
+<p>If
+<var>amount</var>
+is omitted,
+GNU
+<code>troff</code> cancels any pending temporary indentation.
+</p>
+<span id="index-first_002dline-indentation_002c-of-paragraph"></span>
+<span id="index-indentation_002c-first-line_002c-of-paragraph"></span>
+<span id="index-hanging-paragraph"></span>
+<span id="index-paragraph_002c-hanging"></span>
+<p>Idiomatic applications of the
+<code>ti</code>
+request are invocations by paragraphing macros;
+(1) to set up a first-line indentation of positive sign;
+and
+(2) to set up a &ldquo;normal&rdquo; temporary indentation of negative sign
+offsetting a positive indentation
+that applies to the whole parargraph.
+The latter combination is known as a &ldquo;hanging indent&rdquo;.
+</p></dd></dl>
+
+<dl class="def">
+<dt id="index-_002ell"><span class="category">Request: </span><span><strong><tt>.ll</tt></strong> <em>[<span class="roman"><i>length</i></span>]</em><a href='#index-_002ell' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-ll"></span>
+</dd><dt id="index-_002ell-1"><span class="category">Request: </span><span><strong><tt>.ll</tt></strong> <em><tt>+</tt><span class="roman"><i>length</i></span></em><a href='#index-_002ell-1' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_002ell-2"><span class="category">Request: </span><span><strong><tt>.ll</tt></strong> <em><tt>-</tt><span class="roman"><i>length</i></span></em><a href='#index-_002ell-2' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cn_005b_002el_005d"><span class="category">Register: </span><span><strong><tt>\n[.l]</tt></strong><a href='#index-_005cn_005b_002el_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002el"></span>
+</dd><dt id="index-_005cn_005b_002ell_005d"><span class="category">Register: </span><span><strong><tt>\n[.ll]</tt></strong><a href='#index-_005cn_005b_002ell_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002ell-3"></span>
+<p>Change
+(increase or decrease)
+the line length per the numeric expression
+<var>length</var>.
+The default scaling unit is
+&lsquo;<samp>m</samp>&rsquo;.
+If not otherwise configured
+(recall
+<a href="Paper-Format.html">Paper Format</a>),
+the default line length is
+6.5i.
+If
+<var>length</var>
+is invalid,
+the formatter ignores the request.
+If
+<var>length</var>
+is nonpositive,
+the formatter
+sets the line length to the device&rsquo;s horizontal motion quantum;
+recall <a href="Motion-Quanta.html">Motion Quanta</a>.<a id="DOCF158" href="groff.html_fot.html#FOOT158"><sup>158</sup></a>
+The line length is associated
+with the environment.<a id="DOCF159" href="groff.html_fot.html#FOOT159"><sup>159</sup></a>
+If
+<var>length</var>
+is omitted,
+the formatter restores the environment&rsquo;s previous line length.
+</p>
+<p>The effect of
+<code>ll</code>
+is delayed until a partially collected line
+(if it exists)
+is output.
+In other words,
+it does not change a pending output line&rsquo;s length.
+</p>
+<span id="index-line-length-register-_0028_002el_0029"></span>
+<p>The line length as set by
+<code>ll</code>
+can be found in the read-only register
+&lsquo;<samp>.l</samp>&rsquo;.
+The read-only register
+<code>.ll</code>
+reports the line length that applies to the pending output line.
+Similarly to
+<code>.i</code>
+and
+<code>.in</code>,
+the difference between
+<code>.l</code>
+and
+<code>.ll</code>
+is that the latter takes into account
+whether a partially collected line still uses the previous length.
+</p></dd></dl>
+
+
+
+</div>
+<hr>
+<div class="header">
+<p>
+Next: <a href="Line-Continuation.html">Line Continuation</a>, Previous: <a href="troff-and-nroff-Modes.html"><code>troff</code> and <code>nroff</code> Modes</a>, Up: <a href="GNU-troff-Reference.html">GNU <code>troff</code> Reference</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

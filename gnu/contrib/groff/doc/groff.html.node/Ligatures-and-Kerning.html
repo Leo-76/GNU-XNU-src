@@ -1,0 +1,250 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>Ligatures and Kerning (The GNU troff Manual)</title>
+
+<meta name="description" content="Ligatures and Kerning (The GNU troff Manual)">
+<meta name="keywords" content="Ligatures and Kerning (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="Using-Fonts.html" rel="up" title="Using Fonts">
+<link href="Italic-Corrections.html" rel="next" title="Italic Corrections">
+<link href="Font-Effects-and-Text-Underlining.html" rel="prev" title="Font Effects and Text Underlining">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="subsection" id="Ligatures-and-Kerning">
+<div class="header">
+<p>
+Next: <a href="Italic-Corrections.html" accesskey="n" rel="next">Italic Corrections</a>, Previous: <a href="Font-Effects-and-Text-Underlining.html" accesskey="p" rel="prev">Font Effects and Text Underlining</a>, Up: <a href="Using-Fonts.html" accesskey="u" rel="up">Using Fonts</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Ligatures-and-Kerning-1"></span><h4 class="subsection">5.19.8 Ligatures and Kerning</h4>
+<span id="index-ligatures-and-kerning"></span>
+<span id="index-kerning-and-ligatures"></span>
+
+<p>Proportional fonts commonly employ two techniques
+to improve the esthetics of typeset text.
+<em>Ligatures</em>
+are sequences of glyphs that are visually connected or &ldquo;tied&rdquo;,
+overlapping them and slightly altering their shapes.
+<em>Kerning</em>
+is the adjustment of horizontal spacing between glyphs.
+Neither is employed on terminals.<a id="DOCF205" href="groff.html_fot.html#FOOT205"><sup>205</sup></a>
+</p>
+<p>Most typesetters support ligatures for the sequences
+&lsquo;fi&rsquo;,
+&lsquo;fl&rsquo;,
+&lsquo;ff&rsquo;,
+&lsquo;ffi&rsquo;,
+and
+&lsquo;ffl&rsquo;,
+and
+<code>troff</code> formatters do likewise.
+Some fonts may include others,
+but
+GNU
+<code>troff</code> does not (yet) support them.
+</p>
+<p>The formatter checks only the current font
+for ligatures and kerning adjustments:
+neither glyphs from special fonts nor special characters
+defined with the
+<code>char</code>
+request
+(and its siblings)
+are considered
+for these processes;
+recall <a href="Characters-and-Glyphs.html">Characters and Glyphs</a>.
+</p>
+<dl class="def">
+<dt id="index-_002elg"><span class="category">Request: </span><span><strong><tt>.lg</tt></strong> <em>[<span class="roman"><i>flag</i></span>]</em><a href='#index-_002elg' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-lg"></span>
+</dd><dt id="index-_005cn_005b_002elg_005d"><span class="category">Register: </span><span><strong><tt>\n[.lg]</tt></strong><a href='#index-_005cn_005b_002elg_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002elg-1"></span>
+<span id="index-activating-ligatures-_0028lg_0029"></span>
+<span id="index-ligatures_002c-activating-_0028lg_0029"></span>
+<span id="index-ligatures-enabled-register-_0028_002elg_0029"></span>
+<p>Switch the ligature mechanism on or off; if the parameter is non-zero or
+missing, ligatures are enabled, otherwise disabled.  Default is on.  The
+current ligature mode can be found in the read-only register <code>.lg</code>
+(set to 1 or&nbsp;2 if ligatures are enabled, 0&nbsp;otherwise).
+</p>
+<p>Setting the ligature mode to&nbsp;2 enables the two-character ligatures
+(fi, fl, and ff) and disables the three-character ligatures (ffi and
+ffl).
+</p></dd></dl>
+
+<p><em>Pairwise kerning</em>
+modifies the distance between adjacent glyphs in a pair,
+improving readability.
+In most cases,
+this alteration is a decrease.
+Monospaced (typewriter-like) fonts,
+and therefore terminals,
+don&rsquo;t use kerning.
+</p>
+<dl class="def">
+<dt id="index-_002ekern"><span class="category">Request: </span><span><strong><tt>.kern</tt></strong> <em>[<span class="roman"><i>flag</i></span>]</em><a href='#index-_002ekern' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-kern"></span>
+</dd><dt id="index-_005cn_005b_002ekern_005d"><span class="category">Register: </span><span><strong><tt>\n[.kern]</tt></strong><a href='#index-_005cn_005b_002ekern_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002ekern-1"></span>
+<span id="index-activating-kerning-_0028kern_0029"></span>
+<span id="index-kerning_002c-activating-_0028kern_0029"></span>
+<span id="index-kerning-enabled-register-_0028_002ekern_0029"></span>
+<p>Enable or disable pairwise kerning of glyphs in the environment per
+<var>b</var>.  It is enabled by default, and if <var>b</var> is omitted.
+</p>
+<p>The read-only register <code>.kern</code> interpolates&nbsp;1 if pairwise
+kerning is enabled, 0&nbsp;otherwise.
+</p>
+<span id="index-dummy-character-_0028_005c_0026_0029_002c-effect-on-kerning"></span>
+<span id="index-character_002c-dummy-_0028_005c_0026_0029_002c-effect-on-kerning"></span>
+<p>If the font description file
+contains pairwise kerning information,
+GNU
+<code>troff</code> kerns glyphs
+from that font.<a id="DOCF206" href="groff.html_fot.html#FOOT206"><sup>206</sup></a>
+Kerning between two glyphs can be inhibited by placing
+<code>\&amp;</code>
+between them:
+&lsquo;<samp>V\&amp;A</samp>&rsquo;.
+</p></dd></dl>
+
+<span id="index-track-kerning"></span>
+<span id="index-kerning_002c-track"></span>
+<p><em>Track kerning</em>
+expands or reduces the space between glyphs.
+This can be handy,
+for example,
+if you need to squeeze a long word onto a single line
+or spread some text to fill a narrow column.
+It must be used with great care
+since it is usually considered bad typography
+if the reader notices the effect.
+</p>
+<dl class="def">
+<dt id="index-_002etkf"><span class="category">Request: </span><span><strong><tt>.tkf</tt></strong> <em>f s1 n1 s2 n2</em><a href='#index-_002etkf' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-tkf"></span>
+<span id="index-activating-track-kerning-_0028tkf_0029"></span>
+<span id="index-track-kerning_002c-activating-_0028tkf_0029"></span>
+<p>Enable track kerning for
+font&nbsp;<var>f</var>.
+If the selected font
+is&nbsp;<var>f</var>,
+increase the advance width by an amount between
+<var>n1</var>
+and
+<var>n2</var>
+(each can be negative):
+if the type size is less than or equal to
+<var>s1</var>,
+or if
+<var>s2</var>
+is less than or equal to
+<var>s1</var>,
+the width increases by
+<var>n1</var>;
+if the type size is greater than or equal to
+<var>s2</var>,
+the width increases by
+<var>n2</var>;
+otherwise,
+the advance width increase is a linear function of the type size.
+</p>
+<p>The default scaling unit is
+&lsquo;<samp>z</samp>&rsquo;
+for
+<var>s1</var>
+and
+<var>s2</var>,
+and
+&lsquo;<samp>p</samp>&rsquo;
+for
+<var>n1</var>
+and
+<var>n2</var>.
+GNU
+<code>troff</code> adds the track kerning amount even to the rightmost glyph in a line;
+for large
+<var>n1</var>
+and/or
+<var>n2</var>,
+we thus recommend increasing the line length to compensate.
+</p></dd></dl>
+
+
+</div>
+<hr>
+<div class="header">
+<p>
+Next: <a href="Italic-Corrections.html">Italic Corrections</a>, Previous: <a href="Font-Effects-and-Text-Underlining.html">Font Effects and Text Underlining</a>, Up: <a href="Using-Fonts.html">Using Fonts</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>

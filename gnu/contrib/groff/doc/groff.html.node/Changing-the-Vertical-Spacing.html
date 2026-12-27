@@ -1,0 +1,244 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- This manual documents GNU troff version 1.25.0.
+
+Copyright (C) 1994-2026 Free Software Foundation, Inc.
+Copyright (C) 2018-2026 G. Branden Robinson
+
+This document is dual-licensed.
+You may distribute and/or modify it under the terms of either
+or both of the following licenses.
+
+GNU GPLv3:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.  A copy of the license is included in
+the section entitled "GNU General Public License".
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+GNU FDLv1.3:
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled "GNU Free
+Documentation License". -->
+<title>Changing the Vertical Spacing (The GNU troff Manual)</title>
+
+<meta name="description" content="Changing the Vertical Spacing (The GNU troff Manual)">
+<meta name="keywords" content="Changing the Vertical Spacing (The GNU troff Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Indices.html" rel="index" title="Indices">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="Manipulating-Type-Size-and-Vertical-Spacing.html" rel="up" title="Manipulating Type Size and Vertical Spacing">
+<link href="Using-Fractional-Type-Sizes.html" rel="next" title="Using Fractional Type Sizes">
+<link href="Changing-the-Type-Size.html" rel="prev" title="Changing the Type Size">
+<style type="text/css">
+<!--
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter {text-decoration: none}
+blockquote.indentedblock {margin-right: 0em}
+div.display {margin-left: 3.2em}
+div.example {margin-left: 3.2em}
+kbd {font-style: oblique}
+pre.display {font-family: inherit}
+pre.format {font-family: inherit}
+pre.menu-comment {font-family: serif}
+pre.menu-preformatted {font-family: serif}
+span.nolinebreak {white-space: nowrap}
+span.roman {font-family: initial; font-weight: normal}
+span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
+ul.no-bullet {list-style: none}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="https://www.gnu.org/software/gnulib/manual.css">
+
+
+</head>
+
+<body lang="en">
+<div class="subsection" id="Changing-the-Vertical-Spacing">
+<div class="header">
+<p>
+Next: <a href="Using-Fractional-Type-Sizes.html" accesskey="n" rel="next">Using Fractional Type Sizes</a>, Previous: <a href="Changing-the-Type-Size.html" accesskey="p" rel="prev">Changing the Type Size</a>, Up: <a href="Manipulating-Type-Size-and-Vertical-Spacing.html" accesskey="u" rel="up">Manipulating Type Size and Vertical Spacing</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+<hr>
+<span id="Changing-the-Vertical-Spacing-1"></span><h4 class="subsection">5.20.2 Changing the Vertical Spacing</h4>
+
+<dl class="def">
+<dt id="index-_002evs"><span class="category">Request: </span><span><strong><tt>.vs</tt></strong> <em>[<span class="roman"><i>space</i></span>]</em><a href='#index-_002evs' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-vs"></span>
+</dd><dt id="index-_002evs-1"><span class="category">Request: </span><span><strong><tt>.vs</tt></strong> <em><tt>+</tt><span class="roman"><i>space</i></span></em><a href='#index-_002evs-1' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_002evs-2"><span class="category">Request: </span><span><strong><tt>.vs</tt></strong> <em><tt>-</tt><span class="roman"><i>space</i></span></em><a href='#index-_002evs-2' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cn_005b_002ev_005d"><span class="category">Register: </span><span><strong><tt>\n[.v]</tt></strong><a href='#index-_005cn_005b_002ev_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002ev"></span>
+<span id="index-changing-vertical-line-spacing-_0028vs_0029"></span>
+<span id="index-vertical-line-spacing_002c-changing-_0028vs_0029"></span>
+<span id="index-vertical-line-spacing-register-_0028_002ev_0029"></span>
+<p>Set the vertical spacing to,
+or alter it by,
+<var>space</var>.
+The default scaling unit is
+&lsquo;<samp>p</samp>&rsquo;.
+If
+<var>space</var>
+is omitted,
+the formatter resets the vertical spacing
+to its previous value,
+or the default if there is none.
+<span id="index-_002eV-register_002c-and-vs"></span>
+If
+<var>space</var>
+is negative,
+the formatter sets
+the vertical spacing to the smallest possible positive value,
+the vertical motion quantum
+(as found in the
+<code>.V</code>
+register).<a id="DOCF219" href="groff.html_fot.html#FOOT219"><sup>219</sup></a> </p>
+<p>&lsquo;<samp>.vs&nbsp;0</samp>&rsquo;<!-- /@w -->
+isn&rsquo;t saved in a diversion since it doesn&rsquo;t result
+in a vertical motion.<a id="DOCF220" href="groff.html_fot.html#FOOT220"><sup>220</sup></a>
+You must explicitly issue this request
+before interpolating the diversion if you desire its effect.
+</p>
+<p>The read-only register
+<code>.v</code>
+interpolates the vertical spacing.
+</p></dd></dl>
+
+<span id="index-vertical-line-spacing_002c-effective-value"></span>
+<p>When a break occurs, GNU <code>troff</code> performs the following procedure.
+</p>
+<ul>
+<li> <span id="index-extra-pre_002dvertical-line-space-_0028_005cx_0029"></span>
+<span id="index-line-space_002c-extra-pre_002dvertical-_0028_005cx_0029"></span>
+Move the drawing position vertically by the
+<em>extra pre-vertical line space</em>,
+the minimum of all negative
+<code>\x</code>
+escape sequence arguments in the pending output line.
+If this motion springs a
+vertical position trap,<a id="DOCF221" href="groff.html_fot.html#FOOT221"><sup>221</sup></a>
+including
+the implicit page trap,<a id="DOCF222" href="groff.html_fot.html#FOOT222"><sup>222</sup></a>
+interrupt this procedure.
+
+</li><li> Move the drawing position vertically by the vertical line spacing.
+If this motion springs a trap,
+including the implicit page trap,
+interrupt this procedure.
+
+</li><li> An interrupted break procedure resumes here
+after traps are handled.
+Apply any configured adjustment
+and marginal annotations,<a id="DOCF223" href="groff.html_fot.html#FOOT223"><sup>223</sup></a>
+and append the pending output line
+to the current diversion<a id="DOCF224" href="groff.html_fot.html#FOOT224"><sup>224</sup></a>.
+(Often,
+the &ldquo;diversion&rdquo; corresponds to the the output device&rsquo;s current page.)
+
+</li><li> <span id="index-extra-post_002dvertical-line-space-_0028_005cx_0029"></span>
+<span id="index-line-space_002c-extra-post_002dvertical-_0028_005cx_0029"></span>
+Move the drawing position vertically by the <em>extra post-vertical line
+space</em>, the maximum of all positive <code>\x</code> escape sequence arguments
+in the line that has just been output.
+If this motion springs a trap,
+including the implicit page trap,
+abort this procedure.
+
+</li><li> <span id="index-post_002dvertical-line-spacing"></span>
+<span id="index-line-spacing_002c-post_002dvertical-_0028pvs_0029"></span>
+Move the drawing position vertically by the <em>post-vertical line
+spacing</em> (see below).
+If this motion springs a trap,
+including the implicit page trap,
+abort this procedure.
+</li></ul>
+
+<p>If the break procedure is interrupted or aborted
+because a vertical position trap is sprung,
+GNU
+<code>troff</code> updates the values of the
+<code>.ne</code>
+and
+<code>.trunc</code>
+registers.<a id="DOCF225" href="groff.html_fot.html#FOOT225"><sup>225</sup></a>
+Encountering the implicit page trap
+(<i>ibid.</i>)
+does not alter them.
+</p>
+<span id="index-double_002dspacing-_0028vs_002c-pvs_0029"></span>
+<p>Prefer
+<code>vs</code>
+or
+<code>pvs</code>
+over
+<code>ls</code>
+to produce double-spaced documents.
+<code>vs</code>
+and
+<code>pvs</code>
+have finer granularity than
+<code>ls</code>;
+moreover, some preprocessors assume single spacing.
+Recall <a href="Manipulating-Spacing.html">Manipulating Spacing</a>,
+regarding the
+<code>\x</code>
+escape sequence and the
+<code>ls</code>
+request.
+</p>
+<dl class="def">
+<dt id="index-_002epvs"><span class="category">Request: </span><span><strong><tt>.pvs</tt></strong> <em>[<span class="roman"><i>space</i></span>]</em><a href='#index-_002epvs' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-pvs"></span>
+</dd><dt id="index-_002epvs-1"><span class="category">Request: </span><span><strong><tt>.pvs</tt></strong> <em><tt>+</tt><span class="roman"><i>space</i></span></em><a href='#index-_002epvs-1' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_002epvs-2"><span class="category">Request: </span><span><strong><tt>.pvs</tt></strong> <em><tt>-</tt><span class="roman"><i>space</i></span></em><a href='#index-_002epvs-2' class='copiable-anchor'> &para;</a></span></dt>
+<dt id="index-_005cn_005b_002epvs_005d"><span class="category">Register: </span><span><strong><tt>\n[.pvs]</tt></strong><a href='#index-_005cn_005b_002epvs_005d' class='copiable-anchor'> &para;</a></span></dt>
+<dd><span id="index-_002epvs-3"></span>
+<span id="index-ls-request_002c-alternative-to-_0028pvs_0029"></span>
+<span id="index-post_002dvertical-line-spacing_002c-changing-_0028pvs_0029"></span>
+<span id="index-post_002dvertical-line-spacing-register-_0028_002epvs_0029"></span>
+<p>Set the post-vertical spacing to, or alter it by, <var>space</var>.  The
+default scaling unit is &lsquo;<samp>p</samp>&rsquo;.  If <code>pvs</code> is invoked without an
+argument, the post-vertical spacing is reset to the previous value
+before the last call to <code>pvs</code>.  GNU <code>troff</code> emits a warning in
+category &lsquo;<samp>range</samp>&rsquo; if <var>space</var> is negative; the post-vertical
+spacing is then set to zero.
+</p>
+<p>The read-only register
+<code>.pvs</code>
+interpolates the post-vertical spacing.
+</p></dd></dl>
+
+
+</div>
+<hr>
+<div class="header">
+<p>
+Next: <a href="Using-Fractional-Type-Sizes.html">Using Fractional Type Sizes</a>, Previous: <a href="Changing-the-Type-Size.html">Changing the Type Size</a>, Up: <a href="Manipulating-Type-Size-and-Vertical-Spacing.html">Manipulating Type Size and Vertical Spacing</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="Indices.html" title="Index" rel="index">Index</a>]</p>
+</div>
+
+
+
+</body>
+</html>
