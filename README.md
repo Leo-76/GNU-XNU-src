@@ -1,8 +1,5 @@
 # GNU-XNU-src
 
-Deux systèmes dont les sources officielles sont rangées comme dans
-[freebsd-src](https://github.com/freebsd/freebsd-src) : `bin/`, `sbin/`, `usr.bin/`, `usr.sbin/`,
-`lib/`, `libexec/`, `sys/`, `stand/`, `contrib/`.
 
 | Arbre | Noyau (`sys/`) | Le reste |
 |---|---|---|
@@ -11,15 +8,10 @@ Deux systèmes dont les sources officielles sont rangées comme dans
 
 - Une commande, un dossier (`xnu/bin/ls`, `gnu/bin/ls`, ...). Le placement reprend celui de FreeBSD.
 - Les gros paquets et les fichiers communs restent dans `contrib/`. Les pilotes XNU séparés sont dans `xnu/sys-kexts/`.
-- Les fichiers ne sont pas modifiés, seulement déplacés.
 
-**Ce dépôt ne se construit pas et ne démarre pas tel quel** : les systèmes de construction d'origine
-attendent leur arborescence d'origine. Darwin n'est pas publié en entier par Apple (il manque des
-parties de macOS).
 
 ## Licences
 
-Code de tiers : chaque paquet garde ses fichiers de licence (APSL, GPL, LGPL, BSD, ...). À conserver.
 
 ## Origine
 
