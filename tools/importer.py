@@ -100,6 +100,22 @@ def importe_apple():
             if not os.path.exists(dst):
                 os.rename(src, dst)
 
+# ---------- dossiers des *_cmds qui ne sont pas des commandes de usr.bin ----------
+RANGEMENT = {"tests": ["GCoreFrameworkTests", "XCTests", "unit_tests"], "share": ["xcconfigs"],
+    "tools": ["xscripts"], "lib": ["disklib", "network_cmds_lib", "mount_flags_dir"],
+    "sbin": ["mount_devfs", "mount_fdesc", "newfs_fskit", "fsck_fskit", "ping6"],
+    "libexec": ["telnetd", "kdumpd", "wordexp-helper"]}
+
+def range_reste():
+    R = os.path.join(REPO, "xnu")
+    for dossier, noms in RANGEMENT.items():
+        for n in noms:
+            src = os.path.join(R, "usr.bin", n)
+            dst = os.path.join(R, dossier, n)
+            if os.path.isdir(src) and not os.path.exists(dst):
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                os.rename(src, dst)
+
 # ---------- GNU ----------
 def dernier(paquet, dossier=None):
     base = f"https://ftp.gnu.org/gnu/{dossier or paquet}/"
@@ -167,6 +183,7 @@ def importe_gnu():
     eclate(R, "diffutils", "src", ["cmp", "diff", "diff3", "sdiff"])
 
 importe_apple()
+range_reste()
 importe_gnu()
 with open(os.path.join(REPO, "PROVENANCE.md"), "w") as f:
     f.write("# Provenance\n\n| Dossier | Archive officielle | SHA-256 |\n|---|---|---|\n")
