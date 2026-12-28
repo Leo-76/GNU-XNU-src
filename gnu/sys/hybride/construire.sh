@@ -1,6 +1,6 @@
 #!/bin/sh
 # Compile le vrai GNU Mach (../gnumach) avec MIG (../../usr.bin/mig), sans les modifier.
-# A lancer dans un conteneur Debian i386 ; voir boot/construire.sh. Sortie : $1/gnumach.gz
+# A lancer dans un conteneur Debian i386 (image i386/debian:13). Sortie : $1/gnumach.gz
 set -eu
 GNU=$(cd "$(dirname "$0")/../.." && pwd); OUT=$1
 apt-get update -qq >/dev/null
