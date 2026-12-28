@@ -1,7 +1,7 @@
 # GNU-XNU-src
 
 Sources officielles XNU/Darwin (`xnu/`) et GNU (`gnu/`), non modifiées, rangées à la façon de FreeBSD.
-Elles ne se construisent pas ici.
+
 
 ## Arborescence
 
